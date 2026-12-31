@@ -1,0 +1,1320 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="Root" Background="#FEF7FF" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
+ <Grid.Resources>
+  <ControlTemplate x:Key="WinterHat" TargetType="Control">
+   <Viewbox Stretch="Uniform" IsHitTestVisible="False">
+    <Canvas Width="100" Height="82">
+     <Path Fill="#DE2141" Stroke="#921C35" StrokeThickness="1.5" Data="M9 49 Q50 -12 74 16 Q87 33 90 60 L75 64 65 45 61 70Z"/>
+     <Path Fill="#AF1032" Data="M61 69 L44 59 66 29Z"/>
+     <Path Fill="#F95D6A" Data="M22 40 Q44 12 60 14 Q40 23 32 43Z"/>
+     <Rectangle Width="68" Height="23" RadiusX="10" RadiusY="10" Fill="#50000000"><Rectangle.RenderTransform><TransformGroup><RotateTransform Angle="20"/><TranslateTransform X="9" Y="40"/></TransformGroup></Rectangle.RenderTransform></Rectangle>
+     <Rectangle Width="68" Height="22" RadiusX="10" RadiusY="10" Fill="#FFFAF1" Stroke="#EEDFD9" StrokeThickness="1.5"><Rectangle.RenderTransform><TransformGroup><RotateTransform Angle="20"/><TranslateTransform X="9" Y="37"/></TransformGroup></Rectangle.RenderTransform></Rectangle>
+     <Ellipse Canvas.Left="72" Canvas.Top="50" Width="26" Height="26" Fill="#FFFAF1" Stroke="#EEDFD9" StrokeThickness="1.5"/>
+    </Canvas>
+   </Viewbox>
+  </ControlTemplate>
+  <SolidColorBrush x:Key="BgBrush" Color="#FEF7FF"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="SurfaceLowBrush" Color="#F7F2FA"/>
+  <SolidColorBrush x:Key="SurfaceContainerBrush" Color="#F3EDF7"/>
+  <SolidColorBrush x:Key="SurfaceHighBrush" Color="#ECE6F0"/>
+  <SolidColorBrush x:Key="SurfaceHighestBrush" Color="#E6E0E9"/>
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#6750A4"/>
+  <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#7F67BE"/>
+  <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#5B4596"/>
+  <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="PrimaryContainerBrush" Color="#EADDFF"/>
+  <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="#21005D"/>
+  <SolidColorBrush x:Key="PrimaryContainerHoverBrush" Color="#DFD0FA"/>
+  <SolidColorBrush x:Key="PrimaryContainerPressedBrush" Color="#D6C4F7"/>
+  <SolidColorBrush x:Key="SecondaryContainerBrush" Color="#E8DEF8"/>
+  <SolidColorBrush x:Key="OnSecondaryContainerBrush" Color="#1D192B"/>
+  <SolidColorBrush x:Key="SecondaryContainerHoverBrush" Color="#DCCDEB"/>
+  <SolidColorBrush x:Key="SecondaryContainerPressedBrush" Color="#D0C0E3"/>
+  <SolidColorBrush x:Key="TertiaryBrush" Color="#7D5260"/>
+  <SolidColorBrush x:Key="TertiaryContainerBrush" Color="#FFD8E4"/>
+  <SolidColorBrush x:Key="OnTertiaryContainerBrush" Color="#31111D"/>
+  <SolidColorBrush x:Key="InkBrush" Color="#1D1B20"/>
+  <SolidColorBrush x:Key="MutedBrush" Color="#625B71"/>
+  <SolidColorBrush x:Key="OutlineBrush" Color="#79747E"/>
+  <SolidColorBrush x:Key="OutlineVariantBrush" Color="#CAC4D0"/>
+  <SolidColorBrush x:Key="ErrorBrush" Color="#B3261E"/>
+  <SolidColorBrush x:Key="HeartBrush" Color="#B3261E"/>
+  <SolidColorBrush x:Key="InverseBrush" Color="#322F35"/>
+  <SolidColorBrush x:Key="ScrimBrush" Color="#661D1B20"/>
+  <SolidColorBrush x:Key="HoverWashBrush" Color="#166750A4"/>
+  <SolidColorBrush x:Key="PressWashBrush" Color="#2A6750A4"/>
+  <SolidColorBrush x:Key="SliderTrackBrush" Color="#DDD4E8"/>
+  <SolidColorBrush x:Key="ScrollThumbBrush" Color="#706750A4"/>
+  <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#C06750A4"/>
+  <SolidColorBrush x:Key="DividerBrush" Color="#D9D1E5"/>
+  <SolidColorBrush x:Key="PanelGlassBrush" Color="#D9EFE7FA"/>
+  <SolidColorBrush x:Key="PlayerBarBrush" Color="#EBF9F4FE"/>
+  <SolidColorBrush x:Key="LyricsPanelBrush" Color="#E2FAF6FF"/>
+  <SolidColorBrush x:Key="DialogBrush" Color="#FBFCF8FF"/>
+  <SolidColorBrush x:Key="QueueBrush" Color="#F7FBF7FF"/>
+  <SolidColorBrush x:Key="SearchBarBrush" Color="#E6F9F4FF"/>
+  <SolidColorBrush x:Key="GlassBorderBrush" Color="#B8FFFFFF"/>
+  <SolidColorBrush x:Key="HeroInkBrush" Color="#2C1558"/>
+  <SolidColorBrush x:Key="HeroMutedBrush" Color="#5C4A82"/>
+  <SolidColorBrush x:Key="HeroLabelBrush" Color="#53358E"/>
+  <LinearGradientBrush x:Key="BackdropBrush" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#EBE2FA" Offset="0"/>
+   <GradientStop Color="#FAF4FF" Offset="0.48"/>
+   <GradientStop Color="#F2E0F5" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="HeroBrush" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#E3D2F8" Offset="0"/>
+   <GradientStop Color="#F3DFF2" Offset="0.5"/>
+   <GradientStop Color="#F2D5EA" Offset="1"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="NowPlayingBrush" StartPoint="0,0" EndPoint="1,1">
+   <GradientStop Color="#ECE1FA" Offset="0"/>
+   <GradientStop Color="#FAF3FF" Offset="0.48"/>
+   <GradientStop Color="#F3E0F4" Offset="1"/>
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="GlowABrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+   <GradientStop Color="#556750A4" Offset="0"/>
+   <GradientStop Color="#006750A4" Offset="1"/>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="GlowBBrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+   <GradientStop Color="#4A9B5E8C" Offset="0"/>
+   <GradientStop Color="#009B5E8C" Offset="1"/>
+  </RadialGradientBrush>
+  <RadialGradientBrush x:Key="GlowCBrush" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+   <GradientStop Color="#406750A4" Offset="0"/>
+   <GradientStop Color="#006750A4" Offset="1"/>
+  </RadialGradientBrush>
+  <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+  <Style x:Key="Icon" TargetType="{x:Type TextBlock}">
+   <Setter Property="FontFamily" Value="__ICON_FONT__"/>
+   <Setter Property="FontSize" Value="24"/>
+   <Setter Property="HorizontalAlignment" Value="Center"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="TextAlignment" Value="Center"/>
+   <Setter Property="SnapsToDevicePixels" Value="True"/>
+  </Style>
+  <Style x:Key="FavoriteIcon" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Icon}">
+   <Setter Property="FontSize" Value="22"/>
+   <Setter Property="Text" Value="&#xe87e;"/>
+   <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+     <Setter Property="Text" Value="&#xe87d;"/>
+     <Setter Property="Foreground" Value="{DynamicResource HeartBrush}"/>
+    </DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="CurrentFavoriteIcon" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Icon}">
+   <Setter Property="FontSize" Value="24"/>
+   <Setter Property="Text" Value="&#xe87e;"/>
+   <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding IsLikedCurrent}" Value="True">
+     <Setter Property="Text" Value="&#xe87d;"/>
+     <Setter Property="Foreground" Value="{DynamicResource HeartBrush}"/>
+    </DataTrigger>
+   </Style.Triggers>
+  </Style>
+
+  <Style x:Key="ButtonFocusVisual">
+   <Setter Property="Control.Template">
+    <Setter.Value>
+     <ControlTemplate>
+      <Border CornerRadius="22" Margin="2" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1.5" SnapsToDevicePixels="True"/>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <Style x:Key="MdButton" TargetType="{x:Type Button}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="18,10"/>
+   <Setter Property="MinHeight" Value="44"/>
+   <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{StaticResource ButtonFocusVisual}"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type Button}">
+      <Grid x:Name="ButtonRoot" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+       <Border x:Name="Bg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="22"/>
+       <Border x:Name="HoverWash" Background="{DynamicResource HoverWashBrush}" CornerRadius="22" Opacity="0" IsHitTestVisible="False"/>
+       <Border x:Name="PressWash" Background="{DynamicResource PressWashBrush}" CornerRadius="22" Opacity="0" IsHitTestVisible="False"/>
+       <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Trigger.EnterActions><BeginStoryboard><Storyboard>
+         <DoubleAnimation Storyboard.TargetName="HoverWash" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+        </Storyboard></BeginStoryboard></Trigger.EnterActions>
+        <Trigger.ExitActions><BeginStoryboard><Storyboard>
+         <DoubleAnimation Storyboard.TargetName="HoverWash" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+        </Storyboard></BeginStoryboard></Trigger.ExitActions>
+       </Trigger>
+       <Trigger Property="IsPressed" Value="True">
+        <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="PressWash" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.09"><DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+        <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="PressWash" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+   <Style.Triggers>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="FilledButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+   <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
+   <Style.Triggers>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="TonalButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/>
+   <Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerBrush}"/>
+   <Style.Triggers>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="OutlinedButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantBrush}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+   <Style.Triggers>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.38"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="TextButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+   <Setter Property="Padding" Value="14,9"/>
+  </Style>
+  <Style x:Key="IconButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Width" Value="44"/>
+   <Setter Property="Height" Value="44"/>
+   <Setter Property="MinWidth" Value="44"/>
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+   <Style.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerBrush}"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="PlayerIconButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Width" Value="46"/>
+   <Setter Property="Height" Value="46"/>
+   <Setter Property="MinWidth" Value="46"/>
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+  </Style>
+  <Style x:Key="PlayerPrimaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource FilledButton}">
+   <Setter Property="Width" Value="64"/>
+   <Setter Property="Height" Value="64"/>
+   <Setter Property="MinWidth" Value="64"/>
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style x:Key="TogglePlayerButton" TargetType="{x:Type Button}" BasedOn="{StaticResource PlayerIconButton}">
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding IsShuffle}" Value="True"><Setter Property="Background" Value="{DynamicResource PrimaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="RepeatPlayerButton" TargetType="{x:Type Button}" BasedOn="{StaticResource PlayerIconButton}">
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding IsRepeatActive}" Value="True"><Setter Property="Background" Value="{DynamicResource PrimaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="NavButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Height" Value="52"/>
+   <Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="Padding" Value="18,10"/>
+   <Setter Property="Margin" Value="0,0,0,4"/>
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+   <Setter Property="FontWeight" Value="Medium"/>
+   <Style.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource InkBrush}"/></Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="NavHome" TargetType="{x:Type Button}" BasedOn="{StaticResource NavButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding CurrentView}" Value="home"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="NavSearch" TargetType="{x:Type Button}" BasedOn="{StaticResource NavButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding CurrentView}" Value="search"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="NavLibrary" TargetType="{x:Type Button}" BasedOn="{StaticResource NavButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding CurrentView}" Value="library"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="NavFavorites" TargetType="{x:Type Button}" BasedOn="{StaticResource NavButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding CurrentView}" Value="favorites"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="NavStats" TargetType="{x:Type Button}" BasedOn="{StaticResource NavButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding CurrentView}" Value="stats"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="NavImport" TargetType="{x:Type Button}" BasedOn="{StaticResource NavButton}">
+   <Style.Triggers><DataTrigger Binding="{Binding CurrentView}" Value="import"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+  </Style>
+  <Style x:Key="AccountCardButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Background" Value="{DynamicResource PrimaryContainerBrush}"/>
+   <Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/>
+   <Setter Property="Padding" Value="12,10"/>
+   <Setter Property="Margin" Value="2,12,2,0"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Style.Triggers>
+    <DataTrigger Binding="{Binding CurrentView}" Value="account"><Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter Property="BorderThickness" Value="2,0,0,0"/><Setter Property="Background" Value="{DynamicResource PrimaryContainerHoverBrush}"/></DataTrigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="AssistChip" TargetType="{x:Type Button}" BasedOn="{StaticResource MdButton}">
+   <Setter Property="Height" Value="38"/>
+   <Setter Property="MinHeight" Value="38"/>
+   <Setter Property="Padding" Value="14,7"/>
+   <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+   <Setter Property="BorderBrush" Value="{DynamicResource OutlineVariantBrush}"/>
+   <Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+   <Setter Property="FontWeight" Value="Medium"/>
+   <Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style x:Key="SourceChip" TargetType="{x:Type RadioButton}">
+   <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+   <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI"/>
+   <Setter Property="FontSize" Value="13"/>
+   <Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{StaticResource ButtonFocusVisual}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type RadioButton}">
+      <Border x:Name="ChipBorder" CornerRadius="12" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource OutlineVariantBrush}" BorderThickness="1" Padding="14,9">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ChipBorder" Property="Background" Value="{DynamicResource SurfaceContainerBrush}"/></Trigger>
+       <Trigger Property="IsChecked" Value="True"><Setter TargetName="ChipBorder" Property="Background" Value="{DynamicResource SecondaryContainerBrush}"/><Setter TargetName="ChipBorder" Property="BorderBrush" Value="{DynamicResource SecondaryContainerBrush}"/><Setter Property="Foreground" Value="{DynamicResource OnPrimaryContainerBrush}"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="SpeedChip" TargetType="{x:Type Button}" BasedOn="{StaticResource AssistChip}">
+   <Setter Property="Height" Value="34"/>
+   <Setter Property="MinHeight" Value="34"/>
+   <Setter Property="Padding" Value="12,5"/>
+   <Setter Property="Margin" Value="0,0,8,0"/>
+  </Style>
+  <Style x:Key="TrackRowButton" TargetType="{x:Type Button}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="0"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="{x:Type Button}"><ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/></ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="CardButton" TargetType="{x:Type Button}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="6"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type Button}">
+      <Grid x:Name="CardRoot" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+       <Grid.RenderTransform><TransformGroup><ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1"/><TranslateTransform x:Name="CardLift" Y="0"/></TransformGroup></Grid.RenderTransform>
+       <Border x:Name="CardBg" CornerRadius="26" Background="Transparent"/>
+       <Border x:Name="CardWash" CornerRadius="26" Background="{DynamicResource HoverWashBrush}" Opacity="0" IsHitTestVisible="False"/>
+       <Border Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Trigger.EnterActions><BeginStoryboard><Storyboard>
+         <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1.022" Duration="0:0:0.28"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+         <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1.022" Duration="0:0:0.28"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+         <DoubleAnimation Storyboard.TargetName="CardLift" Storyboard.TargetProperty="Y" To="-4" Duration="0:0:0.28"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+         <DoubleAnimation Storyboard.TargetName="CardWash" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.24"><DoubleAnimation.EasingFunction><QuadraticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+        </Storyboard></BeginStoryboard></Trigger.EnterActions>
+        <Trigger.ExitActions><BeginStoryboard><Storyboard>
+         <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.34"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+         <DoubleAnimation Storyboard.TargetName="CardScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.34"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+         <DoubleAnimation Storyboard.TargetName="CardLift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.34"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+         <DoubleAnimation Storyboard.TargetName="CardWash" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.28"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation>
+        </Storyboard></BeginStoryboard></Trigger.ExitActions>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="MdTextBox" TargetType="{x:Type TextBox}">
+   <Setter Property="Background" Value="{DynamicResource SurfaceLowBrush}"/>
+   <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+   <Setter Property="BorderBrush" Value="Transparent"/>
+   <Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Padding" Value="20,0"/>
+   <Setter Property="MinHeight" Value="52"/>
+   <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI"/>
+   <Setter Property="FontSize" Value="15"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="CaretBrush" Value="{DynamicResource PrimaryBrush}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type TextBox}">
+      <Border x:Name="Box" CornerRadius="26" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2">
+       <Grid>
+        <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+        <TextBlock x:Name="Placeholder" Padding="2,0" Text="{TemplateBinding Tag}" Foreground="{DynamicResource MutedBrush}" FontSize="{TemplateBinding FontSize}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+       </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="Text" Value=""><Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/></Trigger>
+       <Trigger Property="Text" Value="{x:Null}"><Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="SliderFill" TargetType="{x:Type RepeatButton}">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type RepeatButton}"><Border Height="6" CornerRadius="3" Background="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="SliderRemainder" TargetType="{x:Type RepeatButton}">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type RepeatButton}"><Border Height="6" CornerRadius="3" Background="{DynamicResource SliderTrackBrush}" VerticalAlignment="Center"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="SliderThumb" TargetType="{x:Type Thumb}">
+   <Setter Property="Width" Value="16"/>
+   <Setter Property="Height" Value="16"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type Thumb}">
+      <Grid RenderTransformOrigin="0.5,0.5">
+       <Grid.RenderTransform><ScaleTransform x:Name="ThumbScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+       <Ellipse Fill="{DynamicResource PrimaryBrush}" Stroke="White" StrokeThickness="2"/>
+      </Grid>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleX" To="1.25" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleY" To="1.25" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><QuarticEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+        <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.22"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.22"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions>
+       </Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="MdSlider" TargetType="{x:Type Slider}">
+   <Setter Property="Height" Value="28"/>
+   <Setter Property="VerticalAlignment" Value="Center"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type Slider}">
+      <Grid Height="28" Background="Transparent" VerticalAlignment="Center">
+       <Track x:Name="PART_Track" VerticalAlignment="Center">
+        <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static Slider.DecreaseLarge}" Style="{StaticResource SliderFill}"/></Track.DecreaseRepeatButton>
+        <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static Slider.IncreaseLarge}" Style="{StaticResource SliderRemainder}"/></Track.IncreaseRepeatButton>
+        <Track.Thumb><Thumb Style="{StaticResource SliderThumb}"/></Track.Thumb>
+       </Track>
+      </Grid>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="ScrollBarPageButton" TargetType="{x:Type RepeatButton}">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type RepeatButton}"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="ScrollBarThumbVertical" TargetType="{x:Type Thumb}">
+   <Setter Property="OverridesDefaultStyle" Value="True"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type Thumb}">
+      <Border x:Name="ThumbVisual" Background="{DynamicResource ScrollThumbBrush}" CornerRadius="5" Margin="2,0" RenderTransformOrigin="0.5,0.5">
+       <Border.RenderTransform><ScaleTransform x:Name="ThumbScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="ThumbVisual" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}"/>
+        <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleX" To="1.45" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+        <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions>
+       </Trigger>
+       <Trigger Property="IsDragging" Value="True"><Setter TargetName="ThumbVisual" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style x:Key="ScrollBarThumbHorizontal" TargetType="{x:Type Thumb}" BasedOn="{StaticResource ScrollBarThumbVertical}">
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type Thumb}">
+      <Border x:Name="ThumbVisual" Background="{DynamicResource ScrollThumbBrush}" CornerRadius="5" Margin="0,2" RenderTransformOrigin="0.5,0.5">
+       <Border.RenderTransform><ScaleTransform x:Name="ThumbScale" ScaleX="1" ScaleY="1"/></Border.RenderTransform>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True">
+        <Setter TargetName="ThumbVisual" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}"/>
+        <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleY" To="1.45" Duration="0:0:0.18"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions>
+        <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="ThumbScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.ExitActions>
+       </Trigger>
+       <Trigger Property="IsDragging" Value="True"><Setter TargetName="ThumbVisual" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <ControlTemplate x:Key="VerticalScrollBarTemplate" TargetType="{x:Type ScrollBar}">
+   <Grid Background="Transparent" SnapsToDevicePixels="True">
+    <Track x:Name="PART_Track" IsDirectionReversed="True">
+     <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageUpCommand}" Style="{StaticResource ScrollBarPageButton}"/></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb Style="{StaticResource ScrollBarThumbVertical}"/></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageDownCommand}" Style="{StaticResource ScrollBarPageButton}"/></Track.IncreaseRepeatButton>
+    </Track>
+   </Grid>
+  </ControlTemplate>
+  <ControlTemplate x:Key="HorizontalScrollBarTemplate" TargetType="{x:Type ScrollBar}">
+   <Grid Background="Transparent" SnapsToDevicePixels="True">
+    <Track x:Name="PART_Track" IsDirectionReversed="False">
+     <Track.DecreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageLeftCommand}" Style="{StaticResource ScrollBarPageButton}"/></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb Style="{StaticResource ScrollBarThumbHorizontal}"/></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="{x:Static ScrollBar.PageRightCommand}" Style="{StaticResource ScrollBarPageButton}"/></Track.IncreaseRepeatButton>
+    </Track>
+   </Grid>
+  </ControlTemplate>
+  <Style TargetType="{x:Type ScrollBar}">
+   <Setter Property="Background" Value="Transparent"/>
+   <Setter Property="OverridesDefaultStyle" Value="True"/>
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="MinWidth" Value="10"/>
+   <Setter Property="Width" Value="10"/>
+   <Setter Property="Template" Value="{StaticResource VerticalScrollBarTemplate}"/>
+   <Style.Triggers>
+    <Trigger Property="Orientation" Value="Horizontal">
+     <Setter Property="Height" Value="10"/>
+     <Setter Property="MinHeight" Value="10"/>
+     <Setter Property="Width" Value="Auto"/>
+     <Setter Property="MinWidth" Value="0"/>
+     <Setter Property="Template" Value="{StaticResource HorizontalScrollBarTemplate}"/>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="MdCheckBox" TargetType="{x:Type CheckBox}">
+   <Setter Property="Foreground" Value="{DynamicResource InkBrush}"/>
+   <Setter Property="FontSize" Value="14"/>
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="FocusVisualStyle" Value="{StaticResource ButtonFocusVisual}"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="{x:Type CheckBox}">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <Border x:Name="Box" Width="22" Height="22" CornerRadius="7" BorderBrush="{DynamicResource OutlineBrush}" BorderThickness="2" Background="Transparent">
+        <TextBlock x:Name="CheckMark" Style="{StaticResource Icon}" FontSize="16" Text="&#xe5ca;" Foreground="White" Visibility="Collapsed"/>
+       </Border>
+       <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True"><Setter TargetName="Box" Property="Background" Value="{DynamicResource PrimaryBrush}"/><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/><Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <DataTemplate x:Key="TrackRowTemplate">
+   <Border Margin="0,0,0,8" CornerRadius="22" Padding="10,10,12,10" RenderOptions.BitmapScalingMode="HighQuality">
+    <Border.Style>
+     <Style TargetType="{x:Type Border}">
+      <Setter Property="Background" Value="{DynamicResource SurfaceLowBrush}"/>
+      <Style.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{DynamicResource SurfaceContainerBrush}"/></Trigger>
+       <DataTrigger Binding="{Binding IsCurrent}" Value="True"><Setter Property="Background" Value="{DynamicResource PrimaryContainerBrush}"/></DataTrigger>
+      </Style.Triggers>
+     </Style>
+    </Border.Style>
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="66"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Grid Width="64" Height="64">
+      <Border CornerRadius="16" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="28" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+      <Border x:Name="CoverImage" CornerRadius="16">
+       <Border.Background><ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill"/></Border.Background>
+       <Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding Cover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style>
+      </Border>
+      <Control Template="{StaticResource WinterHat}" Focusable="False" IsHitTestVisible="False" Panel.ZIndex="6" Visibility="{DynamicResource HatVisibility}" HorizontalAlignment="Right" VerticalAlignment="Top" Width="30" Margin="0,-3,-2,0"/>
+     </Grid>
+     <Button Grid.Column="1" Style="{StaticResource TrackRowButton}" Margin="14,0,8,0" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="{Binding RowAction}">
+      <Grid VerticalAlignment="Center">
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+       <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,4,0,0">
+        <TextBlock Text="{Binding MetaLine}" FontSize="13" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="520"/>
+        <Border Margin="10,0,0,0" CornerRadius="8" Background="{DynamicResource PrimaryContainerBrush}" Padding="7,2" VerticalAlignment="Center"><TextBlock Text="{Binding SourceLabel}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource OnPrimaryContainerBrush}"/></Border>
+       </StackPanel>
+      </Grid>
+     </Button>
+     <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Text="{Binding DurationLabel}" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+      <Button Style="{StaticResource IconButton}" Command="{Binding DataContext.StartWaveCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="Волна по этому треку" AutomationProperties.Name="Волна по этому треку"><TextBlock Style="{StaticResource Icon}" Text="&#xe176;" FontSize="22"/></Button>
+      <Button Style="{StaticResource IconButton}" Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}"><TextBlock Style="{StaticResource FavoriteIcon}"/></Button>
+      <Button Style="{StaticResource IconButton}" Command="{Binding DataContext.OpenPlaylistDialogCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="Добавить в плейлист"><TextBlock Style="{StaticResource Icon}" Text="&#xe03b;" FontSize="22"/></Button>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </DataTemplate>
+
+  <DataTemplate x:Key="QueueRowTemplate">
+   <Border Margin="0,0,0,6" CornerRadius="18" Padding="8,8,8,8" Background="{DynamicResource SurfaceLowBrush}">
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="52"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Grid Width="48" Height="48">
+      <Border CornerRadius="13" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="22" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+      <Border CornerRadius="13"><Border.Background><ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding Cover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+      <Control Template="{StaticResource WinterHat}" Focusable="False" IsHitTestVisible="False" Panel.ZIndex="6" Visibility="{DynamicResource HatVisibility}" HorizontalAlignment="Right" VerticalAlignment="Top" Width="23" Margin="0,-2,-1,0"/>
+     </Grid>
+     <Button Grid.Column="1" Style="{StaticResource TrackRowButton}" Margin="16,0,6,0" Command="{Binding DataContext.PlayFromQueueCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}">
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Text="{Binding MetaLine}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+      </StackPanel>
+     </Button>
+     <Button Grid.Column="2" Style="{StaticResource IconButton}" Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}"><TextBlock Style="{StaticResource FavoriteIcon}"/></Button>
+    </Grid>
+   </Border>
+  </DataTemplate>
+
+  <DataTemplate x:Key="HomeCardTemplate">
+   <Button Style="{StaticResource CardButton}" Width="174" Margin="0,0,12,14" Command="{Binding DataContext.PlayCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="{Binding RowAction}">
+    <StackPanel>
+     <Grid Width="160" Height="160">
+      <Border CornerRadius="24" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="52" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+      <Border CornerRadius="24" RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding Cover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+      <Control Template="{StaticResource WinterHat}" Focusable="False" IsHitTestVisible="False" Panel.ZIndex="6" Visibility="{DynamicResource HatVisibility}" HorizontalAlignment="Right" VerticalAlignment="Top" Width="68" Margin="0,-7,-3,0"/>
+     </Grid>
+     <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis" Margin="4,12,4,0"/>
+     <TextBlock Text="{Binding MetaLine}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="4,3,4,2"/>
+    </StackPanel>
+   </Button>
+  </DataTemplate>
+  <DataTemplate x:Key="ArtistCardTemplate">
+   <Button Style="{StaticResource CardButton}" Width="270" Margin="0,0,12,12" Command="{Binding DataContext.OpenArtistCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="Открыть страницу исполнителя">
+    <Border CornerRadius="24" Background="{DynamicResource SurfaceLowBrush}" Padding="14">
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="58"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Grid Width="56" Height="56">
+       <Ellipse Fill="{DynamicResource SecondaryContainerBrush}"/>
+       <TextBlock Style="{StaticResource Icon}" Text="{Binding Initial}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}"/>
+       <Ellipse RenderOptions.BitmapScalingMode="HighQuality"><Ellipse.Fill><ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill"/></Ellipse.Fill><Ellipse.Style><Style TargetType="{x:Type Ellipse}"><Style.Triggers><DataTrigger Binding="{Binding Image}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Ellipse.Style></Ellipse>
+      </Grid>
+      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+       <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Text="{Binding Meta}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,4,0,0"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+   </Button>
+  </DataTemplate>
+  <DataTemplate x:Key="AlbumCardTemplate">
+   <Button Style="{StaticResource CardButton}" Width="196" Margin="0,0,10,14" Command="{Binding DataContext.OpenAlbumCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="Открыть альбом">
+    <StackPanel>
+     <Grid Width="184" Height="184">
+      <Border CornerRadius="24" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe019;" FontSize="54" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+      <Border CornerRadius="24" RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding Image}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+     </Grid>
+     <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="38" Margin="4,10,4,0"/>
+     <TextBlock Text="{Binding Meta}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="4,4,4,2"/>
+    </StackPanel>
+   </Button>
+  </DataTemplate>
+ </Grid.Resources>
+
+ <!-- Ambient backdrop: palette-derived glow, gently breathing behind the glass surfaces -->
+ <Grid IsHitTestVisible="False" ClipToBounds="True">
+  <Ellipse Width="640" Height="640" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-220,-300,0,0" Fill="{DynamicResource GlowABrush}" CacheMode="BitmapCache">
+   <Ellipse.RenderTransform><TranslateTransform x:Name="BackdropGlowAShift" X="0" Y="0"/></Ellipse.RenderTransform>
+  </Ellipse>
+  <Ellipse Width="760" Height="760" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-360,-280,0" Fill="{DynamicResource GlowBBrush}" CacheMode="BitmapCache">
+   <Ellipse.RenderTransform><TranslateTransform x:Name="BackdropGlowBShift" X="0" Y="0"/></Ellipse.RenderTransform>
+  </Ellipse>
+  <Ellipse Width="600" Height="600" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-400" Fill="{DynamicResource GlowCBrush}" CacheMode="BitmapCache">
+   <Ellipse.RenderTransform><TranslateTransform x:Name="BackdropGlowCShift" X="0" Y="0"/></Ellipse.RenderTransform>
+  </Ellipse>
+ </Grid>
+
+ <!-- Whole-window layout: content above, MD3 player bar below. -->
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Grid Grid.Row="0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="252"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+   <!-- Navigation rail -->
+   <Border Grid.Column="0" Background="{DynamicResource PanelGlassBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="0,0,1,0" CornerRadius="0,32,32,0" Padding="18,26,18,18">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel Orientation="Horizontal" Margin="10,0,0,30">
+      <Border Width="44" Height="44" CornerRadius="15" Background="{DynamicResource PrimaryBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe65f;" FontSize="24" Foreground="White"/></Border>
+      <TextBlock Text="Starlight" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+     <Button x:Name="CompanionSettings" Style="{StaticResource IconButton}" Width="40" Margin="8,0,0,0" ToolTip="Настройки · Акула и игры" AutomationProperties.Name="Настройки"><TextBlock Style="{StaticResource Icon}" Text="&#xe8b8;" FontSize="23"/></Button>
+     </StackPanel>
+     <StackPanel Grid.Row="1">
+      <Button Style="{StaticResource NavHome}" Command="{Binding NavigateCommand}" CommandParameter="home"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe88a;" FontSize="22"/><TextBlock Text="Главная" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+      <Button Style="{StaticResource NavSearch}" Command="{Binding NavigateCommand}" CommandParameter="search"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe8b6;" FontSize="22"/><TextBlock Text="Поиск" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+      <Button Style="{StaticResource NavLibrary}" Command="{Binding NavigateCommand}" CommandParameter="library"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe030;" FontSize="22"/><TextBlock Text="Медиатека" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+      <Button Style="{StaticResource NavFavorites}" Command="{Binding NavigateCommand}" CommandParameter="favorites"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe87d;" FontSize="22"/><TextBlock Text="Любимые" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+      <Button Style="{StaticResource NavStats}" Command="{Binding NavigateCommand}" CommandParameter="stats"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe26b;" FontSize="22"/><TextBlock Text="Статистика" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+      <Button Style="{StaticResource NavImport}" Command="{Binding NavigateCommand}" CommandParameter="import"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xf090;" FontSize="22"/><TextBlock Text="Импорт и волна" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+     </StackPanel>
+     <Border Grid.Row="2" Height="1" Background="{DynamicResource DividerBrush}" Margin="12,18,12,18"/>
+     <TextBlock Grid.Row="3" Text="ПЛЕЙЛИСТЫ" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" Margin="18,0,0,8"/>
+     <Button Grid.Row="4" Style="{StaticResource NavButton}" Command="{Binding OpenNewPlaylistCommand}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe03b;" FontSize="21"/><TextBlock Text="Новый плейлист" VerticalAlignment="Center" Margin="16,0,0,0"/></StackPanel></Button>
+     <ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,2,0,0">
+      <ItemsControl ItemsSource="{Binding UserPlaylists}">
+       <ItemsControl.ItemTemplate>
+        <DataTemplate>
+         <Button Style="{StaticResource NavButton}" Command="{Binding DataContext.OpenPlaylistCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding Name}" ToolTip="{Binding Name}">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe03d;" FontSize="21"/><TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="16,0,8,0" TextTrimming="CharacterEllipsis" MaxWidth="130"/><TextBlock Text="{Binding Count}" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/></StackPanel>
+         </Button>
+        </DataTemplate>
+       </ItemsControl.ItemTemplate>
+      </ItemsControl>
+     </ScrollViewer>
+     <Button Grid.Row="6" Style="{StaticResource AccountCardButton}" Command="{Binding NavigateCommand}" CommandParameter="account" ToolTip="Аккаунт и перенос медиатеки"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe853;" FontSize="22" Foreground="{DynamicResource OnPrimaryContainerBrush}"/><StackPanel Margin="10,0,0,0" MaxWidth="140"><TextBlock Text="{Binding CurrentAccountName}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource OnPrimaryContainerBrush}" TextTrimming="CharacterEllipsis"/><TextBlock Text="Аккаунт · перенос медиатеки" FontSize="10" Foreground="{DynamicResource OnPrimaryContainerBrush}" Opacity="0.72" Margin="0,2,0,0"/></StackPanel></StackPanel></Button>
+    </Grid>
+   </Border>
+
+   <!-- Main column -->
+   <Grid Grid.Column="1">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid Grid.Row="0" Margin="32,24,32,8">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Border CornerRadius="28" Background="{DynamicResource SearchBarBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" MinHeight="56" Padding="6,5">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBlock Grid.Column="0" Style="{StaticResource Icon}" Text="&#xe8b6;" FontSize="22" Foreground="{DynamicResource MutedBrush}" Margin="14,0,6,0"/>
+       <TextBox x:Name="TopSearch" Margin="0,0,6,0" Grid.Column="1" Style="{StaticResource MdTextBox}" Background="Transparent" MinHeight="44" Padding="8,0" FontSize="15" Tag="Что хочешь послушать? Трек, исполнитель или ссылка" Text="{Binding OnlineQuery, UpdateSourceTrigger=PropertyChanged}"/>
+       <Button Grid.Column="2" Style="{StaticResource FilledButton}" Command="{Binding SearchCommand}" Padding="20,9"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe8b6;" FontSize="19"/><TextBlock Text="Найти" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+      </Grid>
+     </Border>
+     <Button Grid.Column="1" Height="48" Margin="12,4,0,4" Style="{StaticResource TonalButton}" Command="{Binding StudioCommand}" ToolTip="Скорость, караоке и MIDI" Padding="16,6"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="20"/><TextBlock Text="Студия" Margin="6,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+    </Grid>
+
+    <!-- Views -->
+    <Grid Grid.Row="1" x:Name="ViewsHost">
+     <!-- HOME -->
+     <ScrollViewer Visibility="{Binding IsHomeView, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,8,32,36">
+       <Border CornerRadius="36" Height="268" ClipToBounds="True" Background="{DynamicResource HeroBrush}">
+        <Grid>
+         <Canvas IsHitTestVisible="False">
+           <Ellipse Canvas.Left="760" Canvas.Top="-90" Width="360" Height="360" Fill="{DynamicResource PrimaryBrush}" Opacity="0.12"/>
+           <Ellipse Canvas.Left="980" Canvas.Top="80" Width="220" Height="220" Fill="{DynamicResource TertiaryBrush}" Opacity="0.12"/>
+           <Ellipse Canvas.Left="650" Canvas.Top="180" Width="180" Height="180" Fill="{DynamicResource PrimaryBrush}" Opacity="0.08"/>
+         </Canvas>
+         <Grid Margin="34,28,34,28">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="STARLIGHT  /  MUSIC" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource HeroLabelBrush}"/>
+            <TextBlock Text="Твоя музыка" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="48" FontWeight="SemiBold" Foreground="{DynamicResource HeroInkBrush}" Margin="0,8,0,4"/>
+            <TextBlock Text="{Binding HomeStats}" FontSize="15" Foreground="{DynamicResource HeroMutedBrush}"/>
+           <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+            <Button Style="{StaticResource FilledButton}" Command="{Binding PlayFavoritesCommand}" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe037;" FontSize="20"/><TextBlock Text="Слушать любимое" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+            <Button Style="{StaticResource TonalButton}" Command="{Binding NavigateCommand}" CommandParameter="library" Margin="10,0,0,0" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe030;" FontSize="20"/><TextBlock Text="Открыть медиатеку" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+            <Button Style="{StaticResource TonalButton}" Command="{Binding StartWaveCommand}" Margin="10,0,0,0" Padding="18,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe176;" FontSize="20"/><TextBlock Text="Моя волна" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+           </StackPanel>
+          </StackPanel>
+          <Grid Grid.Column="1" Width="210" Height="210" VerticalAlignment="Center">
+            <Ellipse Width="210" Height="210" Fill="{DynamicResource PrimaryBrush}" Opacity="0.16"/>
+            <Ellipse Width="160" Height="160" Fill="{DynamicResource TertiaryBrush}" Opacity="0.18"/>
+           <Border Width="142" Height="142" CornerRadius="34" Background="{DynamicResource PrimaryBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe65f;" FontSize="68" Foreground="White"/></Border>
+          </Grid>
+         </Grid>
+        </Grid>
+       </Border>
+
+       <TextBlock Text="Настроение" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,28,0,12"/>
+       <WrapPanel>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SearchTermCommand}" CommandParameter="synthwave night drive" Margin="0,0,8,8">Синтвейв</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SearchTermCommand}" CommandParameter="underground hip hop" Margin="0,0,8,8">Хип-хоп</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SearchTermCommand}" CommandParameter="deep house mix" Margin="0,0,8,8">Хаус</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SearchTermCommand}" CommandParameter="ambient space" Margin="0,0,8,8">Эмбиент</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SearchTermCommand}" CommandParameter="indie rock live" Margin="0,0,8,8">Инди-рок</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SearchTermCommand}" CommandParameter="drum and bass mix" Margin="0,0,8,8">Драм-н-бейс</Button>
+       </WrapPanel>
+
+       <TextBlock Text="Недавно слушали" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,22,0,12"/>
+       <TextBlock Text="Здесь появятся треки, которые ты слушал." FontSize="14" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,10" Visibility="{Binding IsRecentEmpty, Converter={StaticResource BoolToVis}}"/>
+       <ItemsControl ItemsSource="{Binding RecentTracks}" ItemTemplate="{StaticResource HomeCardTemplate}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+       </ItemsControl>
+
+       <Grid Margin="4,16,0,12"><TextBlock Text="Из медиатеки" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/><Button Style="{StaticResource TextButton}" HorizontalAlignment="Right" Command="{Binding NavigateCommand}" CommandParameter="library" Padding="12,6">Показать все</Button></Grid>
+       <TextBlock Text="Медиатека пока пуста — найди первый трек." FontSize="14" Foreground="{DynamicResource MutedBrush}" Margin="6,0,0,10" Visibility="{Binding IsHomeTracksEmpty, Converter={StaticResource BoolToVis}}"/>
+       <ItemsControl ItemsSource="{Binding HomeTracks}" ItemTemplate="{StaticResource HomeCardTemplate}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+       </ItemsControl>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- SEARCH -->
+     <Grid Visibility="{Binding IsSearchView, Converter={StaticResource BoolToVis}}">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Grid Grid.Row="0" Margin="32,8,32,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <TextBlock Text="{Binding SearchStatus}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding SearchSummary}" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0"/>
+       </StackPanel>
+      </Grid>
+      <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="32,18,32,0">
+       <RadioButton x:Name="ScSourceChip" Style="{StaticResource SourceChip}" GroupName="SearchSource" IsChecked="{Binding IsScSource, Mode=OneWay}" Command="{Binding SetSourceCommand}" CommandParameter="sc"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="18"/><TextBlock Text="SoundCloud" Margin="7,0,0,0" VerticalAlignment="Center"/></StackPanel></RadioButton>
+       <RadioButton x:Name="YouTubeSourceChip" Style="{StaticResource SourceChip}" GroupName="SearchSource" IsChecked="{Binding IsYouTubeSource, Mode=OneWay}" Command="{Binding SetSourceCommand}" CommandParameter="yt"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe037;" FontSize="18"/><TextBlock Text="YouTube" Margin="7,0,0,0" VerticalAlignment="Center"/></StackPanel></RadioButton>
+       <RadioButton x:Name="SetsSourceChip" Style="{StaticResource SourceChip}" GroupName="SearchSource" IsChecked="{Binding IsSetsSource, Mode=OneWay}" Command="{Binding SetSourceCommand}" CommandParameter="sets"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe03d;" FontSize="18"/><TextBlock Text="Плейлисты" Margin="7,0,0,0" VerticalAlignment="Center"/></StackPanel></RadioButton>
+       <RadioButton x:Name="AlbumsSourceChip" Style="{StaticResource SourceChip}" GroupName="SearchSource" IsChecked="{Binding IsAlbumsSource, Mode=OneWay}" Command="{Binding SetSourceCommand}" CommandParameter="albums"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe019;" FontSize="18"/><TextBlock Text="Альбомы" Margin="7,0,0,0" VerticalAlignment="Center"/></StackPanel></RadioButton>
+      </StackPanel>
+      <ProgressBar Grid.Row="2" Height="4" Margin="32,16,32,0" Foreground="{DynamicResource PrimaryBrush}" Background="{DynamicResource SecondaryContainerBrush}" BorderThickness="0" IsIndeterminate="True" Visibility="{Binding IsSearchBusy, Converter={StaticResource BoolToVis}}"/>
+      <Grid Grid.Row="3" Margin="32,18,32,28">
+       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasSearchResults, Converter={StaticResource BoolToVis}}">
+        <ItemsControl ItemsSource="{Binding SearchResults}" ItemTemplate="{StaticResource TrackRowTemplate}" Margin="0,0,4,0"/>
+       </ScrollViewer>
+       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasAlbumResults, Converter={StaticResource BoolToVis}}">
+        <StackPanel Margin="0,0,4,0">
+         <TextBlock Text="Исполнители" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,0,0,10" Visibility="{Binding HasAlbumArtists, Converter={StaticResource BoolToVis}}"/>
+         <ItemsControl ItemsSource="{Binding AlbumSearchArtists}" ItemTemplate="{StaticResource ArtistCardTemplate}" Visibility="{Binding HasAlbumArtists, Converter={StaticResource BoolToVis}}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+         </ItemsControl>
+         <TextBlock Text="Альбомы и EP" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,12,0,10" Visibility="{Binding HasAlbumAlbums, Converter={StaticResource BoolToVis}}"/>
+         <ItemsControl ItemsSource="{Binding AlbumSearchAlbums}" ItemTemplate="{StaticResource AlbumCardTemplate}" Visibility="{Binding HasAlbumAlbums, Converter={StaticResource BoolToVis}}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+         </ItemsControl>
+        </StackPanel>
+       </ScrollViewer>
+       <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding IsSearchEmpty, Converter={StaticResource BoolToVis}}" MaxWidth="520">
+        <Border Width="96" Height="96" CornerRadius="32" Background="{DynamicResource SecondaryContainerBrush}" HorizontalAlignment="Center"><TextBlock Style="{StaticResource Icon}" Text="&#xe8b6;" FontSize="46" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+        <TextBlock Text="{Binding SearchEmptyTitle}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" HorizontalAlignment="Center" Margin="0,22,0,6"/>
+        <TextBlock Text="{Binding SearchEmptyHint}" FontSize="14" Foreground="{DynamicResource MutedBrush}" TextAlignment="Center" TextWrapping="Wrap"/>
+        <TextBlock Text="Недавние запросы" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,22,0,10" Visibility="{Binding IsSearchRecentVisible, Converter={StaticResource BoolToVis}}"/>
+        <ItemsControl ItemsSource="{Binding RecentSearches}" Visibility="{Binding IsSearchRecentVisible, Converter={StaticResource BoolToVis}}" HorizontalAlignment="Center">
+         <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel HorizontalAlignment="Center"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+         <ItemsControl.ItemTemplate><DataTemplate><Button Style="{StaticResource AssistChip}" Content="{Binding}" Command="{Binding DataContext.SearchTermCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" Margin="4,0,4,8"/></DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+       </StackPanel>
+      </Grid>
+     </Grid>
+
+     <!-- LIBRARY / FAVORITES / PLAYLIST -->
+     <Grid Visibility="{Binding IsLibraryView, Converter={StaticResource BoolToVis}}">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Grid Grid.Row="0" Margin="32,8,32,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <TextBlock Text="{Binding LibraryTitle}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding LibrarySubtitle}" FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0"/>
+       </StackPanel>
+       <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button Style="{StaticResource TonalButton}" Command="{Binding OpenFilesCommand}" Padding="18,10"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe2c8;" FontSize="20"/><TextBlock Text="Добавить файлы" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+        <Button Style="{StaticResource OutlinedButton}" Command="{Binding NavigateCommand}" CommandParameter="search" Margin="8,0,0,0" Padding="18,10"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe8b6;" FontSize="19"/><TextBlock Text="Найти музыку" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+       </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Margin="32,18,32,0">
+       <TextBox x:Name="LibraryFilterBox" Style="{StaticResource MdTextBox}" Text="{Binding LibraryFilter, UpdateSourceTrigger=PropertyChanged}" Tag="Фильтр по названию или исполнителю" MaxWidth="520" HorizontalAlignment="Left" Width="480"/>
+      </Grid>
+      <Grid Grid.Row="2" Margin="32,18,32,28">
+       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="{Binding HasLibraryItems, Converter={StaticResource BoolToVis}}">
+        <ItemsControl ItemsSource="{Binding LibraryTracks}" ItemTemplate="{StaticResource TrackRowTemplate}" Margin="0,0,4,0"/>
+       </ScrollViewer>
+       <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding IsLibraryEmpty, Converter={StaticResource BoolToVis}}" MaxWidth="480">
+        <Border Width="88" Height="88" CornerRadius="30" Background="{DynamicResource SecondaryContainerBrush}" HorizontalAlignment="Center"><TextBlock Style="{StaticResource Icon}" Text="&#xe030;" FontSize="42" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+        <TextBlock Text="{Binding LibraryEmptyText}" FontSize="16" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,20,0,0"/>
+       </StackPanel>
+      </Grid>
+     </Grid>
+
+     <!-- ARTIST PAGE -->
+     <ScrollViewer Visibility="{Binding IsArtistView, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,8,32,36">
+       <Button Style="{StaticResource TextButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left" Padding="12,8"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe5c4;" FontSize="20"/><TextBlock Text="Назад" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+       <Border CornerRadius="36" Height="276" ClipToBounds="True" Margin="0,10,0,0" Background="{DynamicResource HeroBrush}">
+        <Grid>
+         <Border><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#A6FFFFFF" Offset="0"/><GradientStop Color="#4DFFFFFF" Offset="0.55"/><GradientStop Color="#00FFFFFF" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+         <Grid Margin="36,28,40,28">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="ИСПОЛНИТЕЛЬ" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource HeroLabelBrush}"/>
+            <TextBlock Text="{Binding ArtistName}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="46" FontWeight="SemiBold" Foreground="{DynamicResource HeroInkBrush}" TextTrimming="CharacterEllipsis" Margin="0,8,0,4"/>
+            <TextBlock Text="{Binding ArtistGenre}" FontSize="16" Foreground="{DynamicResource HeroMutedBrush}"/>
+            <TextBlock Text="{Binding ArtistMeta}" FontSize="14" Foreground="{DynamicResource HeroMutedBrush}" Opacity="0.86" Margin="0,6,0,0"/>
+           <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+            <Button Style="{StaticResource FilledButton}" Command="{Binding PlayArtistCommand}" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe037;" FontSize="20"/><TextBlock Text="Слушать исполнителя" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+           </StackPanel>
+          </StackPanel>
+          <Grid Grid.Column="1" Width="200" Height="200" VerticalAlignment="Center">
+            <Ellipse Width="200" Height="200" Fill="{DynamicResource PrimaryBrush}" Opacity="0.16"/>
+           <Ellipse Width="182" Height="182" Fill="{DynamicResource SecondaryContainerBrush}"/>
+           <TextBlock Style="{StaticResource Icon}" Text="{Binding ArtistInitial}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="72" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}"/>
+           <Border Width="174" Height="174" CornerRadius="87" RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush ImageSource="{Binding ArtistImage}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding ArtistImage}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+          </Grid>
+         </Grid>
+        </Grid>
+       </Border>
+       <TextBlock Text="Альбомы и EP" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,28,0,12"/>
+       <ItemsControl ItemsSource="{Binding ArtistAlbums}" ItemTemplate="{StaticResource AlbumCardTemplate}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+       </ItemsControl>
+       <TextBlock Text="Треки" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,18,0,12"/>
+       <ItemsControl ItemsSource="{Binding ArtistSongs}" ItemTemplate="{StaticResource TrackRowTemplate}" Margin="0,0,4,0"/>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- ALBUM PAGE -->
+     <ScrollViewer Visibility="{Binding IsAlbumView, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,8,32,36">
+       <Button Style="{StaticResource TextButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left" Padding="12,8"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe5c4;" FontSize="20"/><TextBlock Text="Назад" Margin="8,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+       <Grid Margin="0,18,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="250"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Grid Width="250" Height="250">
+         <Border CornerRadius="34" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe019;" FontSize="76" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+          <Border CornerRadius="34" RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush ImageSource="{Binding AlbumCover}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding AlbumCover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+      <Control Template="{StaticResource WinterHat}" Focusable="False" IsHitTestVisible="False" Panel.ZIndex="6" Visibility="{DynamicResource HatVisibility}" HorizontalAlignment="Right" VerticalAlignment="Top" Width="98" Margin="0,-10,-5,0"/>
+        </Grid>
+        <StackPanel Grid.Column="1" Margin="34,4,0,0" VerticalAlignment="Center">
+          <TextBlock Text="АЛЬБОМ" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource HeroLabelBrush}"/>
+         <TextBlock Text="{Binding AlbumTitle}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="40" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap" Margin="0,8,0,6"/>
+         <Button Style="{StaticResource TextButton}" Command="{Binding OpenArtistCommand}" CommandParameter="{Binding AlbumArtistCard}" HorizontalAlignment="Left" Padding="0,5" Foreground="{DynamicResource PrimaryBrush}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe7fd;" FontSize="20"/><TextBlock Text="{Binding AlbumArtist}" Margin="8,0,4,0" VerticalAlignment="Center"/><TextBlock Style="{StaticResource Icon}" Text="&#xe5cc;" FontSize="18" VerticalAlignment="Center"/></StackPanel></Button>
+         <TextBlock Text="{Binding AlbumMeta}" FontSize="14" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,0"/>
+         <StackPanel Orientation="Horizontal" Margin="0,22,0,0">
+          <Button Style="{StaticResource FilledButton}" Command="{Binding PlayAlbumCommand}" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe037;" FontSize="20"/><TextBlock Text="Слушать альбом" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+         </StackPanel>
+        </StackPanel>
+       </Grid>
+       <TextBlock Text="Трек-лист" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,28,0,12"/>
+       <ItemsControl ItemsSource="{Binding AlbumTracks}" ItemTemplate="{StaticResource TrackRowTemplate}" Margin="0,0,4,0"/>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- STATISTICS PAGE -->
+     <ScrollViewer Visibility="{Binding IsStatsView, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,8,32,36">
+       <TextBlock Text="Статистика" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+       <TextBlock Text="Время считается, только пока музыка реально играет. Данные хранятся в аккаунте и переносятся вместе с медиатекой." FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0"/>
+       <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SetStatsPeriodCommand}" CommandParameter="7" Margin="0,0,8,0">7 дней</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SetStatsPeriodCommand}" CommandParameter="30" Margin="0,0,8,0">30 дней</Button>
+        <Button Style="{StaticResource AssistChip}" Command="{Binding SetStatsPeriodCommand}" CommandParameter="all" Margin="0,0,8,0">За всё время</Button>
+        <TextBlock Text="{Binding StatsPeriodLabel}" FontSize="13" Foreground="{DynamicResource PrimaryBrush}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0,0,0"/>
+       </StackPanel>
+       <UniformGrid Rows="1" Columns="4" Margin="0,18,0,0">
+        <Border CornerRadius="24" Background="{DynamicResource SurfaceContainerBrush}" Padding="18,16" Margin="0,0,10,0"><StackPanel><TextBlock Text="Сегодня" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="{Binding StatsTodayText}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="0,6,0,0"/></StackPanel></Border>
+        <Border CornerRadius="24" Background="{DynamicResource SurfaceContainerBrush}" Padding="18,16" Margin="0,0,10,0"><StackPanel><TextBlock Text="7 дней" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="{Binding StatsWeekText}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="0,6,0,0"/></StackPanel></Border>
+        <Border CornerRadius="24" Background="{DynamicResource SurfaceContainerBrush}" Padding="18,16" Margin="0,0,10,0"><StackPanel><TextBlock Text="30 дней" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/><TextBlock Text="{Binding StatsMonthText}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="0,6,0,0"/></StackPanel></Border>
+        <Border CornerRadius="24" Background="{DynamicResource SecondaryContainerBrush}" Padding="18,16"><StackPanel><TextBlock Text="Всего" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource OnSecondaryContainerBrush}"/><TextBlock Text="{Binding StatsAllTimeText}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource OnPrimaryContainerBrush}" Margin="0,6,0,0"/></StackPanel></Border>
+       </UniformGrid>
+       <Grid Margin="0,18,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="0.85*"/></Grid.ColumnDefinitions>
+        <Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="20,18" Margin="0,0,9,0">
+         <StackPanel>
+          <TextBlock Text="Последние 7 дней" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="0,0,0,8"/>
+          <ItemsControl ItemsSource="{Binding DayStats}" Height="196">
+           <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" Columns="7"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+           <ItemsControl.ItemTemplate>
+            <DataTemplate>
+             <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+              <TextBlock Text="{Binding Value}" FontSize="10" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+              <Border Width="38" Height="{Binding Bar}" CornerRadius="12,12,4,4" Background="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center"/>
+              <TextBlock Text="{Binding Label}" FontSize="11" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" Margin="0,7,0,0"/>
+             </StackPanel>
+            </DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="1" CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="22,18">
+         <StackPanel>
+          <TextBlock Text="За выбранный период" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+          <TextBlock Text="{Binding StatsPeriodLabel}" FontSize="12" Foreground="{DynamicResource PrimaryBrush}" Margin="0,4,0,14"/>
+          <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Время в музыке" FontSize="13" Foreground="{DynamicResource MutedBrush}"/><TextBlock Grid.Column="1" Text="{Binding StatsTotalText}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/></Grid>
+          <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Прослушиваний" FontSize="13" Foreground="{DynamicResource MutedBrush}"/><TextBlock Grid.Column="1" Text="{Binding StatsPlaysText}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/></Grid>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="Пропусков" FontSize="13" Foreground="{DynamicResource MutedBrush}"/><TextBlock Grid.Column="1" Text="{Binding StatsSkipsText}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/></Grid>
+         </StackPanel>
+        </Border>
+       </Grid>
+       <Grid Margin="0,18,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+        <Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="20,18" Margin="0,0,9,0">
+         <StackPanel>
+          <TextBlock Text="{Binding StatsTopTracksTitle}" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="0,0,0,12"/>
+          <ItemsControl ItemsSource="{Binding TopTracks}">
+           <ItemsControl.ItemTemplate>
+            <DataTemplate>
+             <Border CornerRadius="16" Background="{DynamicResource SurfaceBrush}" Padding="10" Margin="0,0,0,6">
+              <Grid>
+               <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+               <Grid Width="40" Height="40">
+                <Border CornerRadius="12" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="20" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+                <Border CornerRadius="12" RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush ImageSource="{Binding Image}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding Image}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+               </Grid>
+               <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,5"/>
+                <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding Bar}" Foreground="{DynamicResource PrimaryBrush}" Background="{DynamicResource SecondaryContainerBrush}" BorderThickness="0"/>
+               </StackPanel>
+               <TextBlock Grid.Column="2" Text="{Binding Value}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
+              </Grid>
+             </Border>
+            </DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </StackPanel>
+        </Border>
+        <Border Grid.Column="1" CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="20,18">
+         <StackPanel>
+          <TextBlock Text="{Binding StatsTopArtistsTitle}" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="0,0,0,12"/>
+          <ItemsControl ItemsSource="{Binding TopArtists}">
+           <ItemsControl.ItemTemplate>
+            <DataTemplate>
+             <StackPanel Margin="2,0,2,12">
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/><TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}"/></Grid>
+              <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,2,0,5"/>
+              <ProgressBar Height="4" Minimum="0" Maximum="100" Value="{Binding Bar}" Foreground="{DynamicResource PrimaryBrush}" Background="{DynamicResource SecondaryContainerBrush}" BorderThickness="0"/>
+             </StackPanel>
+            </DataTemplate>
+           </ItemsControl.ItemTemplate>
+          </ItemsControl>
+         </StackPanel>
+        </Border>
+       </Grid>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- ACCOUNTS PAGE -->
+     <ScrollViewer Visibility="{Binding IsAccountView, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,8,32,36">
+       <TextBlock Text="Аккаунты" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+       <TextBlock Text="Локальные профили: у каждого своя медиатека, избранное, плейлисты, история и статистика." FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0"/>
+       <ItemsControl ItemsSource="{Binding AccountViews}" Margin="0,18,0,0">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate>
+          <Border CornerRadius="24" Background="{DynamicResource SurfaceLowBrush}" Padding="16" Margin="0,0,0,10">
+           <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="54"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Border Width="46" Height="46" CornerRadius="23" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Text="{Binding Initial}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            <StackPanel Grid.Column="1" Margin="12,0,8,0" VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding Summary}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/></StackPanel>
+            <Button Grid.Column="2" Style="{StaticResource TonalButton}" Content="{Binding ActionLabel}" Command="{Binding DataContext.SwitchAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" Padding="18,9"/>
+            <Button Grid.Column="3" Style="{StaticResource IconButton}" Command="{Binding DataContext.DeleteAccountCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}" ToolTip="Удалить аккаунт" Margin="4,0,0,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe872;" FontSize="20"/></Button>
+           </Grid>
+          </Border>
+         </DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+       <Border CornerRadius="24" Background="{DynamicResource SurfaceLowBrush}" Padding="18" Margin="0,2,0,0">
+        <StackPanel>
+         <TextBlock Text="Создать новый аккаунт" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+         <TextBlock Text="Новый профиль начнётся с пустой медиатеки. Перенести библиотеку можно архивом ниже." FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,12"/>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="NewAccountNameBox" Style="{StaticResource MdTextBox}" Text="{Binding NewAccountName, UpdateSourceTrigger=PropertyChanged}" Tag="Название аккаунта" MaxLength="40"/><Button Grid.Column="1" Style="{StaticResource FilledButton}" Content="Создать" Command="{Binding CreateAccountCommand}" Margin="10,0,0,0" Padding="22,10"/></Grid>
+        </StackPanel>
+       </Border>
+       <TextBlock Text="Перенос медиатеки" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="4,28,0,10"/>
+       <Border CornerRadius="24" Background="{DynamicResource SurfaceLowBrush}" Padding="20">
+        <StackPanel>
+         <TextBlock Text="Экспортируй библиотеку в один архив .starlight и импортируй его в другом аккаунте или на другом компьютере. В архив попадают треки, плейлисты, избранное, история, статистика, настройки и локальные аудиофайлы с обложками." FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"/>
+         <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+          <Button Style="{StaticResource FilledButton}" Command="{Binding ExportLibraryCommand}" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe2c4;" FontSize="20"/><TextBlock Text="Экспортировать медиатеку" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+          <Button Style="{StaticResource TonalButton}" Command="{Binding ImportLibraryCommand}" Margin="10,0,0,0" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe2c6;" FontSize="20"/><TextBlock Text="Импортировать архив" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+         </StackPanel>
+         <TextBlock Text="{Binding ImportStatus}" FontSize="13" Foreground="{DynamicResource PrimaryBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+        </StackPanel>
+       </Border>
+       <TextBlock Text="{Binding AccountStorageText}" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="4,12,0,0"/>
+      </StackPanel>
+     </ScrollViewer>
+
+     <!-- IMPORT AND WAVE PAGE -->
+     <ScrollViewer Visibility="{Binding IsImportView, Converter={StaticResource BoolToVis}}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="32,8,32,36">
+       <TextBlock Text="Импорт и Моя волна" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="32" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+       <TextBlock Text="Переноси музыку из плейлистов, списков и Telegram — или включи персональный поток по своим вкусам." FontSize="13" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0"/>
+       <Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="22,18" Margin="0,18,0,0">
+        <StackPanel>
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe03b;" FontSize="24" Foreground="{DynamicResource PrimaryBrush}"/><TextBlock Text="Плейлист по ссылке" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+         <TextBlock Text="Вставь ссылку на плейлист YouTube или SoundCloud (и другие плейлисты, которые понимает yt-dlp). Треки добавятся в медиатеку и в отдельный плейлист «Импорт: …»." FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="ImportPlaylistBox" Style="{StaticResource MdTextBox}" Text="{Binding ImportPlaylistUrl, UpdateSourceTrigger=PropertyChanged}" Tag="https://youtube.com/playlist?list=… или ссылка SoundCloud" /><Button Grid.Column="1" Style="{StaticResource FilledButton}" Content="Импортировать" Command="{Binding ImportPlaylistCommand}" IsEnabled="{Binding IsNotImportBusy}" Margin="10,0,0,0" Padding="20,10"/></Grid>
+        </StackPanel>
+       </Border>
+       <Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="22,18" Margin="0,14,0,0">
+        <StackPanel>
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe8d4;" FontSize="24" Foreground="{DynamicResource PrimaryBrush}"/><TextBlock Text="Список треков" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+         <TextBlock Text="Строки вида «Исполнитель - Название». Плеер найдёт каждый трек на YouTube и добавит в медиатеку и плейлист «Импорт списка»." FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+         <Border CornerRadius="22" Background="{DynamicResource SurfaceContainerBrush}" Padding="4" Margin="0,0,0,12"><TextBox x:Name="ImportListBox" Text="{Binding ImportListText, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MinHeight="128" MaxHeight="220" Background="Transparent" BorderThickness="0" Padding="12" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" Foreground="{DynamicResource InkBrush}"/></Border>
+         <Button Style="{StaticResource FilledButton}" Command="{Binding ImportTextCommand}" IsEnabled="{Binding IsNotImportBusy}" HorizontalAlignment="Left" Padding="20,10"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe2c6;" FontSize="20"/><TextBlock Text="Добавить из списка" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+        </StackPanel>
+       </Border>
+       <Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="22,18" Margin="0,14,0,0">
+         <StackPanel>
+          <TextBlock Text="Telegram-канал" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+          <TextBlock Text="Добавь серверного бота администратором канала. Отправь ему в личку /link @канал и вставь полученную ссылку. Локальные файлы играют здесь, для остальных нажатие копирует ссылку на пост." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="0,8,0,12"/>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+           <TextBox Style="{StaticResource MdTextBox}" Text="{Binding ChannelLink, UpdateSourceTrigger=PropertyChanged}" Tag="Одноразовая ссылка от бота"/>
+           <Button Grid.Column="1" Style="{StaticResource FilledButton}" Command="{Binding ChannelImportCommand}" Content="Импортировать канал" IsEnabled="{Binding IsNotImportBusy}" Margin="10,0,0,0"/>
+          </Grid>
+         </StackPanel>
+        </Border>
+<Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="22,18" Margin="0,14,0,0">
+        <StackPanel>
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xf06c;" FontSize="24" Foreground="{DynamicResource PrimaryBrush}"/><TextBlock Text="Telegram-бот" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+         <TextBlock Text="1. Создай бота у @BotFather и скопируй токен.  2. Добавь бота администратором в нужный канал или напиши ему в личку.  3. Пришли аудиофайл, ссылку на плейлист или список треков — бот импортирует всё в активный аккаунт. Команды: /wave, /stats, /help." FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,12"/>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBox x:Name="TelegramTokenBox" Style="{StaticResource MdTextBox}" Text="{Binding TelegramToken, UpdateSourceTrigger=PropertyChanged}" Tag="Токен бота от @BotFather"/><Button Grid.Column="1" Style="{StaticResource FilledButton}" Content="{Binding TelegramButtonLabel}" Command="{Binding ConnectTelegramCommand}" Margin="10,0,0,0" Padding="18,10"/><Button Grid.Column="2" Style="{StaticResource TonalButton}" Content="Отключить" Command="{Binding DisconnectTelegramCommand}" Visibility="{Binding IsTelegramConnected, Converter={StaticResource BoolToVis}}" Margin="8,0,0,0" Padding="16,10"/></Grid>
+         <TextBlock Text="{Binding TelegramStatus}" FontSize="13" Foreground="{DynamicResource PrimaryBrush}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+        </StackPanel>
+       </Border>
+       <Border CornerRadius="28" Background="{DynamicResource SurfaceLowBrush}" Padding="22,18" Margin="0,14,0,0">
+        <StackPanel>
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe176;" FontSize="24" Foreground="{DynamicResource PrimaryBrush}"/><TextBlock Text="Моя волна" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+         <TextBlock Text="«Моя волна» в Starlight — персональный поток без остановки. Затравкой становится текущий трек, случайный любимый или недавний из истории; дальше рекомендации подтягиваются через YouTube Mix, а когда очередь заканчивается — волна продолжается от последнего трека." FontSize="13" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" Margin="0,8,0,14"/>
+         <Button Style="{StaticResource FilledButton}" Command="{Binding StartWaveCommand}" HorizontalAlignment="Left" Padding="20,11"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe176;" FontSize="20"/><TextBlock Text="Включить Мою волну" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Button>
+        </StackPanel>
+       </Border>
+       <TextBlock Text="{Binding ImportStatus}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryBrush}" TextWrapping="Wrap" Margin="4,16,0,0"/>
+      </StackPanel>
+     </ScrollViewer>
+    </Grid>
+   </Grid>
+  </Grid>
+
+  <!-- Player bar -->
+  <Border x:Name="PlayerBar" Grid.Row="1" Margin="18,0,18,16" CornerRadius="26" Background="{DynamicResource PlayerBarBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" Padding="16,12,18,12" RenderTransformOrigin="0.5,1">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Grid Grid.Column="0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Grid Width="64" Height="64" VerticalAlignment="Center">
+      <Border CornerRadius="17" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="27" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+      <Border CornerRadius="17" RenderOptions.BitmapScalingMode="HighQuality" DataContext="{Binding CurrentTrack}"><Border.Background><ImageBrush ImageSource="{Binding Cover}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding Cover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+      <Control Template="{StaticResource WinterHat}" Focusable="False" IsHitTestVisible="False" Panel.ZIndex="6" Visibility="{DynamicResource HatVisibility}" HorizontalAlignment="Right" VerticalAlignment="Top" Width="30" Margin="0,-3,-2,0"/>
+     </Grid>
+     <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0,6,0">
+      <TextBlock Text="{Binding CurrentTrack.Title, FallbackValue='Starlight Player', TargetNullValue='Starlight Player'}" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextTrimming="CharacterEllipsis"/>
+      <TextBlock Text="{Binding CurrentTrack.MetaLine, FallbackValue='Выбери трек и нажми ▶', TargetNullValue='Выбери трек и нажми ▶'}" FontSize="12" Foreground="{DynamicResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+     </StackPanel>
+     <Button Grid.Column="2" Style="{StaticResource IconButton}" Command="{Binding ToggleFavoriteCommand}" CommandParameter="{Binding CurrentTrack}" ToolTip="В избранное"><TextBlock Style="{StaticResource CurrentFavoriteIcon}"/></Button>
+    </Grid>
+
+    <Grid Grid.Column="1" Margin="20,0,20,0" VerticalAlignment="Center">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Button Style="{StaticResource TogglePlayerButton}" Command="{Binding ToggleShuffleCommand}" ToolTip="Перемешать"><TextBlock Style="{StaticResource Icon}" Text="&#xe043;" FontSize="22"/></Button>
+      <Button Style="{StaticResource PlayerIconButton}" Command="{Binding PreviousCommand}" ToolTip="Предыдущий" Margin="2,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe045;" FontSize="26"/></Button>
+      <Button Style="{StaticResource PlayerPrimaryButton}" Command="{Binding TogglePlayPauseCommand}" ToolTip="Слушать / пауза" Margin="6,0"><TextBlock Style="{StaticResource Icon}" Text="{Binding PlayPauseGlyph}" FontSize="32" Foreground="White"/></Button>
+      <Button Style="{StaticResource PlayerIconButton}" Command="{Binding NextCommand}" ToolTip="Следующий" Margin="2,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe044;" FontSize="26"/></Button>
+      <Button Style="{StaticResource RepeatPlayerButton}" Command="{Binding CycleRepeatCommand}" ToolTip="{Binding RepeatLabel}"><TextBlock Style="{StaticResource Icon}" Text="{Binding RepeatGlyph}" FontSize="22"/></Button>
+     </StackPanel>
+     <Grid Grid.Row="1" Margin="0,4,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/><ColumnDefinition Width="44"/></Grid.ColumnDefinitions>
+      <TextBlock Text="{Binding PositionLabel}" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+      <Slider x:Name="SeekSlider" Grid.Column="1" Style="{StaticResource MdSlider}" Minimum="0" Maximum="{Binding SeekMaximum}" Value="{Binding PositionSeconds, Mode=OneWay}" IsMoveToPointEnabled="False"/>
+      <TextBlock Grid.Column="2" Text="{Binding DurationLabel}" FontSize="12" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+     </Grid>
+    </Grid>
+
+    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+     <TextBlock Style="{StaticResource Icon}" Text="&#xe050;" FontSize="21" Foreground="{DynamicResource MutedBrush}" Margin="0,0,4,0"/>
+     <Slider x:Name="VolumeSlider" Style="{StaticResource MdSlider}" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" Width="96" VerticalAlignment="Center"/>
+     <Button Style="{StaticResource PlayerIconButton}" Command="{Binding OpenQueueCommand}" ToolTip="Очередь" Margin="10,0,0,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe03d;" FontSize="23"/></Button>
+     <Button Style="{StaticResource PlayerIconButton}" Command="{Binding ToggleNowPlayingCommand}" ToolTip="Развернуть плеер"><TextBlock Style="{StaticResource Icon}" Text="&#xe5d0;" FontSize="22"/></Button>
+    </StackPanel>
+   </Grid>
+  </Border>
+
+  <!-- Download status pill -->
+  <Border Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,18" CornerRadius="22" Background="{DynamicResource InverseBrush}" Padding="18,10" Visibility="{Binding IsDownloading, Converter={StaticResource BoolToVis}}" Panel.ZIndex="7">
+   <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="18" Foreground="White"/><TextBlock Text="{Binding DownloadStatus}" Foreground="White" FontSize="13" FontWeight="Medium" Margin="10,0,12,0" VerticalAlignment="Center"/><ProgressBar Width="140" Height="5" Minimum="0" Maximum="100" Value="{Binding DownloadPercent}" Foreground="{DynamicResource PrimaryContainerBrush}" Background="{DynamicResource OutlineBrush}" BorderThickness="0" VerticalAlignment="Center"/></StackPanel>
+  </Border>
+
+  <!-- Toast -->
+  <Border x:Name="ToastBorder" Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,74" CornerRadius="18" Background="{DynamicResource InverseBrush}" Padding="18,12" Visibility="Collapsed" Opacity="0" Panel.ZIndex="40" RenderTransformOrigin="0.5,1">
+   <Border.RenderTransform><TranslateTransform x:Name="ToastShift" Y="16"/></Border.RenderTransform>
+   <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe88e;" FontSize="19" Foreground="{DynamicResource PrimaryContainerBrush}"/><TextBlock MaxWidth="510" TextWrapping="Wrap" MaxHeight="78" TextTrimming="CharacterEllipsis" Text="{Binding ToastMessage}" Foreground="White" FontSize="14" FontWeight="Medium" Margin="10,0,0,0" VerticalAlignment="Center"/></StackPanel>
+  </Border>
+
+  <!-- Full-window Now Playing: cover, title and controls on the left; lyrics on the right -->
+  <Grid x:Name="NowPlayingOverlay" Grid.RowSpan="2" Visibility="Collapsed" Opacity="0" Panel.ZIndex="35" ClipToBounds="True" RenderTransformOrigin="0.5,1">
+   <Grid.RenderTransform><TranslateTransform x:Name="NowPlayingShift" Y="70"/></Grid.RenderTransform>
+   <Border Background="{DynamicResource NowPlayingBrush}"/>
+   <Grid IsHitTestVisible="False" ClipToBounds="True" RenderTransformOrigin="0.5,0.5">
+    <Grid.RenderTransform><ScaleTransform x:Name="AmbientScale" ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
+    <Ellipse Width="760" Height="760" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-260,-320,0,0" Fill="{DynamicResource GlowABrush}" CacheMode="BitmapCache"/>
+    <Ellipse Width="820" Height="820" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-300,-380" Fill="{DynamicResource GlowBBrush}" CacheMode="BitmapCache"/>
+    <Ellipse Width="560" Height="560" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-260,180,0" Fill="{DynamicResource GlowCBrush}" CacheMode="BitmapCache"/>
+   </Grid>
+   <Grid Margin="42,26,42,24">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid Grid.Row="0">
+     <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xec0b;" FontSize="24" Foreground="{DynamicResource PrimaryBrush}"/><TextBlock Text="Сейчас играет" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" Margin="10,0,0,0"/></StackPanel>
+     <Button Style="{StaticResource TonalButton}" HorizontalAlignment="Right" Margin="0,0,56,0" Command="{Binding StudioCommand}" Content="Студия · Караоке и MIDI" Padding="16,6"/>
+     <Button Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding ToggleNowPlayingCommand}" ToolTip="Свернуть"><TextBlock Style="{StaticResource Icon}" Text="&#xe5cf;" FontSize="26"/></Button>
+    </Grid>
+    <Grid Grid.Row="1" Margin="0,14,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="1.05*"/></Grid.ColumnDefinitions>
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Margin="0,0,24,0">
+      <StackPanel x:Name="NowPlayingLeft" VerticalAlignment="Center">
+       <Grid Width="340" Height="340" HorizontalAlignment="Left">
+        <Border CornerRadius="38" Background="{DynamicResource SecondaryContainerBrush}"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="100" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+        <Border CornerRadius="38" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" RenderOptions.BitmapScalingMode="HighQuality"><Border.Background><ImageBrush ImageSource="{Binding CurrentTrack.Cover}" Stretch="UniformToFill"/></Border.Background><Border.Style><Style TargetType="{x:Type Border}"><Style.Triggers><DataTrigger Binding="{Binding CurrentTrack.Cover}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></Border.Style></Border>
+      <Control Template="{StaticResource WinterHat}" Focusable="False" IsHitTestVisible="False" Panel.ZIndex="6" Visibility="{DynamicResource HatVisibility}" HorizontalAlignment="Right" VerticalAlignment="Top" Width="119" Margin="0,-12,-6,0"/>
+       </Grid>
+       <TextBlock Text="{Binding CurrentTrack.Title, FallbackValue='Ничего не играет'}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="36" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap" MaxWidth="560" Margin="0,16,0,0"/>
+       <TextBlock Text="{Binding CurrentTrack.MetaLine}" FontSize="17" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" MaxWidth="560" Margin="0,7,0,0"/>
+       <Grid Margin="0,16,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="50"/><ColumnDefinition Width="*"/><ColumnDefinition Width="50"/></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding PositionLabel}" FontSize="13" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center"/>
+        <Slider x:Name="SeekSliderLarge" Grid.Column="1" Style="{StaticResource MdSlider}" Minimum="0" Maximum="{Binding SeekMaximum}" Value="{Binding PositionSeconds, Mode=OneWay}"/>
+        <TextBlock Grid.Column="2" Text="{Binding DurationLabel}" FontSize="13" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+       </Grid>
+       <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+        <Button Style="{StaticResource TogglePlayerButton}" Command="{Binding ToggleShuffleCommand}" ToolTip="Перемешать"><TextBlock Style="{StaticResource Icon}" Text="&#xe043;" FontSize="24"/></Button>
+        <Button Style="{StaticResource PlayerIconButton}" Command="{Binding PreviousCommand}" Margin="4,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe045;" FontSize="28"/></Button>
+        <Button Style="{StaticResource PlayerPrimaryButton}" Command="{Binding TogglePlayPauseCommand}" Margin="8,0"><TextBlock Style="{StaticResource Icon}" Text="{Binding PlayPauseGlyph}" FontSize="34" Foreground="White"/></Button>
+        <Button Style="{StaticResource PlayerIconButton}" Command="{Binding NextCommand}" Margin="4,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe044;" FontSize="28"/></Button>
+        <Button Style="{StaticResource RepeatPlayerButton}" Command="{Binding CycleRepeatCommand}" ToolTip="{Binding RepeatLabel}"><TextBlock Style="{StaticResource Icon}" Text="{Binding RepeatGlyph}" FontSize="24"/></Button>
+       </StackPanel>
+       <WrapPanel Visibility="{Binding SourceBlocked, Converter={StaticResource BoolToVis}}" Margin="0,10,0,0">
+         <TextBlock Text="Источник недоступен" Foreground="{DynamicResource MutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+         <Button Style="{StaticResource TonalButton}" Content="Найти в SoundCloud" Command="{Binding OtherSourceCommand}" Padding="12,6"/>
+         <Button Style="{StaticResource TextButton}" Content="Копировать ссылку YouTube" Command="{Binding CopySourceCommand}" Padding="10,6"/>
+        </WrapPanel>
+<WrapPanel Margin="0,14,0,0">
+        <Button Style="{StaticResource IconButton}" Command="{Binding StartWaveCommand}" CommandParameter="{Binding CurrentTrack}" ToolTip="Волна по этому треку" AutomationProperties.Name="Волна по этому треку"><TextBlock Style="{StaticResource Icon}" Text="&#xe176;" FontSize="22"/></Button>
+        <Button Style="{StaticResource IconButton}" Command="{Binding ToggleFavoriteCommand}" CommandParameter="{Binding CurrentTrack}" ToolTip="В избранное" Margin="0,0,4,0"><TextBlock Style="{StaticResource CurrentFavoriteIcon}"/></Button>
+        <Button Style="{StaticResource IconButton}" Command="{Binding OpenPlaylistDialogCommand}" CommandParameter="{Binding CurrentTrack}" ToolTip="В плейлист" Margin="0,0,12,0"><TextBlock Style="{StaticResource Icon}" Text="&#xe03b;" FontSize="22"/></Button>
+        <Button Style="{StaticResource TonalButton}" Content="{Binding StudioLabel}" Command="{Binding StudioCommand}" ToolTip="Студия · Караоке, скорость, MIDI" Padding="12,6" Margin="0,0,6,6"/>
+        <Button Style="{StaticResource TonalButton}" Command="{Binding CycleSleepCommand}" Padding="14,8" Margin="0,0,6,6"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe8b5;" FontSize="18"/><TextBlock Text="{Binding SleepLabel}" Margin="7,0,0,0" VerticalAlignment="Center" FontSize="13"/></StackPanel></Button>
+        <Button Style="{StaticResource TextButton}" Command="{Binding OpenQueueCommand}" Padding="12,8" Margin="0,0,0,6"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe03d;" FontSize="19"/><TextBlock Text="Очередь" Margin="7,0,0,0" VerticalAlignment="Center" FontSize="13"/></StackPanel></Button>
+       </WrapPanel>
+       <StackPanel Orientation="Horizontal" Margin="0,10,0,0" VerticalAlignment="Center">
+        <TextBlock Style="{StaticResource Icon}" Text="&#xe050;" FontSize="20" Foreground="{DynamicResource MutedBrush}"/>
+        <Slider x:Name="VolumeSliderLarge" Style="{StaticResource MdSlider}" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" Width="130" Margin="8,0,18,0"/>
+        <CheckBox Style="{StaticResource MdCheckBox}" IsChecked="{Binding FullVersionsEnabled}" Content="Полные версии SoundCloud" FontSize="13" VerticalAlignment="Center"/>
+       </StackPanel>
+      </StackPanel>
+     </ScrollViewer>
+     <Border x:Name="LyricsPanel" Grid.Column="1" CornerRadius="32" Background="{DynamicResource LyricsPanelBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" Padding="24,22,14,18">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+       <Grid Grid.Row="0">
+        <StackPanel Margin="0,0,142,0"><TextBlock Text="Текст песни" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/><TextBlock Text="{Binding LyricsStatus}" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/></StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"><Button Style="{StaticResource TextButton}" Content="{Binding GeniusLabel}" Command="{Binding GeniusCommand}" Padding="10,6"/><Button Style="{StaticResource TextButton}" Content="Файл" ToolTip="Открыть LRC, SRT, VTT, TXT или сохранённую страницу Genius" Command="{Binding LoadLyricsFileCommand}" Padding="10,6"/></StackPanel>
+       </Grid>
+              <WrapPanel Grid.Row="1" Visibility="{Binding TimedLyrics, Converter={StaticResource BoolToVis}}" Margin="0,6,0,0">
+        <Button Style="{StaticResource TextButton}" Command="{Binding TimingCommand}" CommandParameter="earlier" Content="Раньше" ToolTip="Показать на 0,2 с раньше" Padding="10,4"/>
+        <Button Style="{StaticResource TonalButton}" Command="{Binding TimingCommand}" CommandParameter="reset" Content="{Binding ShiftLabel}" ToolTip="Сбросить сдвиг" Padding="12,4"/>
+        <Button Style="{StaticResource TextButton}" Command="{Binding TimingCommand}" CommandParameter="later" Content="Позже" ToolTip="Показать на 0,2 с позже" Padding="10,4"/>
+       </WrapPanel>
+       <WrapPanel Grid.Row="1" Visibility="{Binding PlainLyrics, Converter={StaticResource BoolToVis}}" Margin="0,6,0,0">
+        <Button Style="{StaticResource TonalButton}" Content="{Binding TimingLabel}" Command="{Binding TimingCommand}" CommandParameter="mark" ToolTip="Нажимай в начале каждой строки. После последней разметка сохранится." Padding="12,5"/>
+        <Button Style="{StaticResource TextButton}" Content="Отменить метку" Command="{Binding TimingCommand}" CommandParameter="undo" Padding="10,5"/>
+       </WrapPanel>
+       <Grid Grid.Row="2" Margin="0,8,0,0">
+         <ListBox x:Name="LyricsList" UseLayoutRounding="False" SnapsToDevicePixels="False" ItemsSource="{Binding Lyrics}" SelectedIndex="{Binding CurrentLyricIndex, Mode=OneWay}" Visibility="{Binding HasLyrics, Converter={StaticResource BoolToVis}}" Background="Transparent" BorderThickness="0" Padding="0" VirtualizingPanel.IsVirtualizing="False" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False">
+         <ListBox.ItemContainerStyle>
+          <Style TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
+            <Setter Property="FontSize" Value="17"/>
+           <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="Margin" Value="0,0,10,4"/>
+           <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+           <Setter Property="Focusable" Value="False"/>
+           <Setter Property="IsHitTestVisible" Value="False"/>
+           <Setter Property="Template">
+            <Setter.Value>
+             <ControlTemplate TargetType="{x:Type ListBoxItem}">
+              <Grid><Border x:Name="LyricBg" CornerRadius="16" Background="{DynamicResource SecondaryContainerBrush}" Opacity="0"/><ContentPresenter Margin="{TemplateBinding Padding}"/></Grid>
+              <ControlTemplate.Triggers>
+               <Trigger Property="IsSelected" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="LyricBg" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.24"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="LyricBg" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.28"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+               </Trigger>
+              </ControlTemplate.Triggers>
+             </ControlTemplate>
+            </Setter.Value>
+           </Setter>
+           <Style.Triggers>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{DynamicResource OnSecondaryContainerBrush}"/><Setter Property="FontWeight" Value="Normal"/></Trigger>
+           </Style.Triggers>
+          </Style>
+         </ListBox.ItemContainerStyle>
+          <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="28"/></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding IsLyricsEmpty, Converter={StaticResource BoolToVis}}" MaxWidth="380">
+         <Border Width="86" Height="86" CornerRadius="28" Background="{DynamicResource SecondaryContainerBrush}" HorizontalAlignment="Center"><TextBlock Style="{StaticResource Icon}" Text="&#xec0b;" FontSize="42" Foreground="{DynamicResource PrimaryBrush}"/></Border>
+         <TextBlock Text="{Binding LyricsStatus}" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,18,0,6"/>
+         <TextBlock Text="Строки подсвечиваются синхронно с музыкой. Можно открыть LRC, SRT, VTT, TXT или сохранённую страницу Genius в формате HTML." FontSize="13" Foreground="{DynamicResource MutedBrush}" TextAlignment="Center" TextWrapping="Wrap"/>
+         <Button Style="{StaticResource TonalButton}" Content="Загрузить файл" Command="{Binding LoadLyricsFileCommand}" HorizontalAlignment="Center" Margin="0,16,0,0" Padding="18,9"/>
+        </StackPanel>
+       </Grid>
+      </Grid>
+     </Border>
+    </Grid>
+   </Grid>
+  </Grid>
+
+  <!-- Queue surface -->
+  <Border x:Name="QueueScrim" Grid.Row="0" Background="{DynamicResource ScrimBrush}" Visibility="Collapsed" Opacity="0" Panel.ZIndex="16"/>
+  <Border x:Name="QueuePanel" Grid.Row="0" HorizontalAlignment="Right" Width="430" Background="{DynamicResource QueueBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1,1,0,1" CornerRadius="30,0,0,30" Padding="22,24,22,20" Visibility="Collapsed" Opacity="0" Panel.ZIndex="17">
+   <Border.RenderTransform><TranslateTransform x:Name="QueueShift" X="44"/></Border.RenderTransform>
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid Grid.Row="0" Margin="4,0,0,14"><TextBlock Text="Очередь" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/><Button Style="{StaticResource IconButton}" HorizontalAlignment="Right" Command="{Binding CloseQueueCommand}"><TextBlock Style="{StaticResource Icon}" Text="&#xe5cd;" FontSize="23"/></Button></Grid>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <ItemsControl ItemsSource="{Binding QueueItems}" ItemTemplate="{StaticResource QueueRowTemplate}"/>
+    </ScrollViewer>
+   </Grid>
+  </Border>
+
+  <!-- Playlist dialog -->
+  <Border x:Name="PlaylistScrim" Grid.RowSpan="2" Background="{DynamicResource ScrimBrush}" Visibility="Collapsed" Opacity="0" Panel.ZIndex="50"/>
+  <Border x:Name="PlaylistDialogPanel" Grid.RowSpan="2" HorizontalAlignment="Center" VerticalAlignment="Center" Width="450" Background="{DynamicResource DialogBrush}" BorderBrush="{DynamicResource GlassBorderBrush}" BorderThickness="1" CornerRadius="30" Padding="26,24" Visibility="Collapsed" Opacity="0" Panel.ZIndex="51" RenderTransformOrigin="0.5,0.5">
+   <Border.RenderTransform><ScaleTransform x:Name="DialogScale" ScaleX="0.92" ScaleY="0.92"/></Border.RenderTransform>
+   <StackPanel>
+    <TextBlock Text="{Binding DialogTitle}" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="25" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}"/>
+    <Border CornerRadius="16" Background="{DynamicResource SecondaryContainerBrush}" Padding="14,11" Margin="0,14,0,0" Visibility="{Binding HasPlaylistTarget, Converter={StaticResource BoolToVis}}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xe405;" FontSize="20" Foreground="{DynamicResource PrimaryBrush}"/><TextBlock Text="{Binding PlaylistTargetTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource OnSecondaryContainerBrush}" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="360"/></StackPanel></Border>
+    <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto" Margin="0,14,0,0" Visibility="{Binding HasPlaylistTarget, Converter={StaticResource BoolToVis}}">
+     <ItemsControl ItemsSource="{Binding UserPlaylists}">
+      <ItemsControl.ItemTemplate>
+       <DataTemplate>
+        <Button Style="{StaticResource TonalButton}" HorizontalContentAlignment="Stretch" Margin="0,0,0,6" Command="{Binding DataContext.AddToPlaylistCommand, RelativeSource={RelativeSource AncestorType={x:Type Window}}}" CommandParameter="{Binding}"><Grid><TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left"/><TextBlock Text="{Binding Count}" FontSize="12" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Right"/></Grid></Button>
+       </DataTemplate>
+      </ItemsControl.ItemTemplate>
+     </ItemsControl>
+    </ScrollViewer>
+    <TextBlock Text="Новый плейлист" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}" Margin="2,16,0,8"/>
+    <TextBox x:Name="PlaylistNameBox" Style="{StaticResource MdTextBox}" Text="{Binding NewPlaylistName, UpdateSourceTrigger=PropertyChanged}" Tag="Название плейлиста" MaxLength="70"/>
+    <TextBlock Text="{Binding DialogError}" FontSize="13" Foreground="{DynamicResource ErrorBrush}" Margin="4,8,0,0"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+     <Button Style="{StaticResource TextButton}" Command="{Binding ClosePlaylistDialogCommand}" Content="Отмена"/>
+     <Button Style="{StaticResource FilledButton}" Command="{Binding CreatePlaylistCommand}" Content="Создать" Margin="8,0,0,0" Padding="22,10"/>
+    </StackPanel>
+   </StackPanel>
+  </Border>
+
+  <!-- Hidden audio engine -->
+  <MediaElement x:Name="Player" Grid.Row="0" Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0.01" IsHitTestVisible="False" LoadedBehavior="Manual" UnloadedBehavior="Manual" Volume="0.85"/>
+ </Grid>
+</Grid>

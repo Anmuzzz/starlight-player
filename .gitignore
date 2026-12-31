@@ -1,0 +1,53 @@
+# ── Общее ────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# ── Секреты и подписи (никогда не коммитить) ─────────────────────────────
+*.jks
+*.keystore
+key.properties
+local.properties
+
+# ── Windows-плеер (Starlight-Windows) ────────────────────────────────────
+# Артефакты сборки
+/windows/bin/
+# Скачиваемые компилятор и внешние утилиты (см. scripts/fetch-tools.ps1)
+/windows/tools/
+/windows/lib/ffmpeg.exe
+/windows/lib/yt-dlp*.exe
+
+# ── Мобильное приложение (Starlight-Mobile, Flutter) ────────────────────
+/mobile/build/
+/mobile/.dart_tool/
+/mobile/.flutter-plugins-dependencies
+/mobile/.pub-cache/
+/mobile/.pub/
+/mobile/release/
+/mobile/coverage/
+/mobile/android/.gradle/
+/mobile/android/.kotlin/
+/mobile/android/local.properties
+/mobile/android/key.properties
+/mobile/android/app/*.jks
+/mobile/android/app/*.keystore
+/mobile/ios/Pods/
+/mobile/ios/.symlinks/
+/mobile/ios/Flutter/ephemeral/
+/mobile/macos/Pods/
+/mobile/linux/flutter/ephemeral/
+/mobile/windows/flutter/ephemeral/
+
+# ── Сервер (Starlight-Cloud) ─────────────────────────────────────────────
+/server/__pycache__/
+/server/*.pyc
+/server/.venv/

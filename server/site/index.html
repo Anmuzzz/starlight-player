@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eee6fb">
+<link rel="icon" type="image/png" href="/app/favicon.png">
+<link rel="apple-touch-icon" href="/app/icons/Icon-192.png">
+<title>Starlight Player — музыка, которая подстраивается под тебя</title>
+<style>
+:root{color-scheme:light;--ink:#211631;--muted:#695d7d;--violet:#6045a6;--plum:#b63b76;--card:rgba(255,255,255,.68);--line:rgba(255,255,255,.8)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#f7f1ff;overflow-x:hidden;line-height:1.5}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(45% 45% at 10% 10%,#c9b7f3 0,transparent 70%),radial-gradient(45% 45% at 92% 8%,#f3bfd9 0,transparent 72%),radial-gradient(60% 60% at 80% 95%,#ffd4bd 0,transparent 72%),linear-gradient(135deg,#efe6ff,#fdf8ff 52%,#f5e1ef);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.08) translate3d(2%,-1%,0)}}
+a{color:inherit}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:23px}
+.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:white;background:linear-gradient(140deg,#8260c4,#55388d);box-shadow:0 10px 24px rgba(77,44,142,.25)}
+nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 24px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+.btn.primary{background:linear-gradient(130deg,#6c4db2,#5a3d9c);color:white;box-shadow:0 16px 32px rgba(84,54,152,.28)}
+.btn.primary:hover{transform:translateY(-3px);background:linear-gradient(130deg,#7c5bc3,#6344a8)}
+.btn.ghost{background:rgba(255,255,255,.6);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.86)}
+.btn.small{padding:10px 18px;font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:44px;align-items:center;padding:54px 0 70px}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:800;color:#5d4196}
+h1{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:clamp(42px,7vw,76px);line-height:1.01;letter-spacing:-.04em;margin:16px 0 20px}
+h1 span{background:linear-gradient(110deg,#5f43a5,#b73f76 65%,#c27244);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:590px;margin:0 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);margin-top:16px}
+.preview{position:relative;min-height:480px;display:grid;place-items:center}
+.glow{position:absolute;border-radius:50%;filter:blur(6px);opacity:.65}
+.glow.one{width:310px;height:310px;background:radial-gradient(circle,#ffcfdd,transparent 68%);left:-20px;top:15px}
+.glow.two{width:390px;height:390px;background:radial-gradient(circle,#d8c7ff,transparent 67%);right:0;bottom:-10px}
+.phone{position:relative;width:286px;aspect-ratio:9/19.2;border-radius:42px;padding:12px;background:linear-gradient(160deg,#2e2144,#181126);box-shadow:0 38px 70px rgba(49,28,95,.32),inset 0 0 0 2px rgba(255,255,255,.16);transform:rotate(4deg)}
+.screen{position:relative;height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(155deg,#e9ddff 0%,#f9efff 50%,#ffd7c9 100%);display:flex;flex-direction:column;padding:24px 18px 16px}
+.screen:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,rgba(255,166,196,.55),transparent 70%);right:-100px;top:-90px}
+.status{display:flex;justify-content:space-between;font-size:10px;font-weight:700;opacity:.7;margin-bottom:10px}
+.screen h3{font-size:14px;margin:0 0 16px;font-weight:700}
+.art{position:relative;width:100%;aspect-ratio:1;border-radius:27px;background:radial-gradient(circle at 64% 32%,#fff2ab 0 5%,transparent 5.5%),radial-gradient(circle at 40% 55%,#f4a5c5 0 19%,transparent 20%),linear-gradient(145deg,#5a3b8f,#b5487e 55%,#f1a875);box-shadow:0 16px 26px rgba(68,36,100,.23);overflow:hidden}
+.art:before,.art:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.art:before{width:160px;height:160px;left:-50px;top:95px}
+.art:after{width:220px;height:220px;right:-90px;top:-50px}
+.meta{margin-top:16px}
+.meta strong{display:block;font-size:18px;line-height:1.2}
+.meta span{font-size:12px;opacity:.7}
+.bar{height:5px;border-radius:5px;background:rgba(61,39,88,.15);margin:18px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:38%;border-radius:inherit;background:#6c4db2}
+.times{display:flex;justify-content:space-between;font-size:10px;opacity:.62}
+.controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
+.control{font-size:17px;opacity:.75}
+.control.play{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#6d4caf,#56388f);color:white;font-size:17px;opacity:1;box-shadow:0 10px 20px rgba(81,51,146,.3)}
+.wave{display:flex;gap:3px;align-items:center;justify-content:center;margin-top:16px;height:20px}
+.wave i{display:block;width:3px;border-radius:3px;background:#6c4db2;opacity:.55;animation:wave 1.2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:scaleY(.35)}}
+.features{padding:20px 0 64px}
+.sectiontitle{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:clamp(27px,3.5vw,38px);letter-spacing:-.025em;margin:0 0 8px}
+.sectionsub{color:var(--muted);margin:0 0 24px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(75,43,122,.07);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 55px rgba(75,43,122,.11)}
+.icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:#ede3ff;color:#5b3c99;font-size:21px;margin-bottom:16px}
+.card h3{font-size:18px;margin:0 0 6px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.download{margin:8px 0 64px;border-radius:32px;padding:30px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.48));border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.download h2{margin:0 0 5px;font-size:25px;letter-spacing:-.02em}
+.download p{margin:0;color:var(--muted);font-size:14px}
+.download .actions{flex-shrink:0}
+.statusline{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9c96aa;box-shadow:0 0 0 4px rgba(156,150,170,.13)}
+.dot.online{background:#279e70;box-shadow:0 0 0 4px rgba(39,158,112,.15)}
+footer{border-top:1px solid rgba(87,62,128,.1);padding:24px 0 36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:840px){.hero{grid-template-columns:1fr;padding-top:30px;gap:10px}.preview{min-height:440px}.grid{grid-template-columns:1fr 1fr}nav a:not(.btn){display:none}}
+@media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}header{padding:16px 0}.hero{padding-top:24px}.lead{font-size:16px}.grid{grid-template-columns:1fr}.preview{min-height:410px}.phone{width:264px}.download{padding:24px}.download .actions{width:100%}.download .btn{flex:1}.card{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+body{overflow-x:clip;background:#faf7ff}
+body:before{animation:none;inset:0;background:radial-gradient(ellipse at 79% 26%,#ded2ff,transparent 48%),radial-gradient(ellipse at 36% 80%,#ffe4db,transparent 50%)}
+header{border-bottom:1px solid #39256819}
+.hero{padding-block:54px 78px}
+h1{font-size:clamp(42px,5.6vw,78px);letter-spacing:-.055em;line-height:1.04;text-wrap:balance}
+h1 span{background:none;color:#6242a5;-webkit-text-fill-color:currentColor}
+.lead{max-width:45ch;line-height:1.55}
+.preview:before{content:"";position:absolute;width:96%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffffac;box-shadow:0 0 0 34px #ffffff22,0 0 0 70px #ffffff19}
+.art{background:#251643;flex-shrink:0}
+.art svg{display:block;width:100%}
+.art:before,.art:after{display:none}
+.phone,.card,.btn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+:focus-visible{outline:3px solid #6539bf;outline-offset:4px}
+@media(hover:hover){.preview:hover .phone{transform:rotate(0) translateY(-5px)}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #42237714}}
+@media(max-width:840px){.hero{padding-block:32px;gap:32px}.preview:before{width:min(90%,420px)}}
+@media(max-width:540px){.brand{font-size:16px;gap:6px}.logo{width:32px;height:32px}.btn.small{padding:10px}.actions .btn{width:100%}.phone{width:min(264px,88vw)}.glow{max-width:90%}.glow.two{right:0}.glow.one{left:0}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.hero>div{animation:appear .56s cubic-bezier(.22,.75,.22,1) backwards}.hero .preview{animation-delay:.09s}}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/" style="text-decoration:none"><span class="logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.62 6.1 6.6.56-4.99 4.35 1.48 6.44L12 16.7l-5.71 3.25 1.48-6.44L2.78 9.16l6.6-.56L12 2.5z" fill="currentColor"/></svg></span>Starlight Player</a>
+  <nav><a href="#features">Возможности</a><a href="/app/">Веб-версия</a><a href="#server">Сервер</a><a class="btn ghost small" href="/download/starlight.apk?v=1.2.0">Скачать APK</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">STARLIGHT / MOBILE</div>
+    <h1>У музыки<br><span>свой цвет.</span></h1>
+    <p class="lead">Starlight подбирает цвета плеера под обложку и подсвечивает текст в такт музыке. Ищи треки в YouTube и SoundCloud прямо в приложении.</p>
+    <div class="actions">
+      <a class="btn primary" href="/download/starlight.apk?v=1.2.0"><span aria-hidden="true">↓</span> Скачать APK для Android</a>
+      <a class="btn ghost" href="/app/">Открыть веб-плеер</a>
+    </div>
+    <p class="note">Android 7.0+ · На iPhone открой плеер в Safari.</p>
+  </div>
+  <div class="preview" aria-hidden="true">
+    <div class="glow one"></div><div class="glow two"></div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>21:48</span><span>5G · 87%</span></div>
+      <h3>Сейчас играет</h3>
+      <div class="art"><svg viewBox="0 0 240 240" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#181442"/><stop offset=".45" stop-color="#8f65d3"/><stop offset=".72" stop-color="#ffaa97"/><stop offset="1" stop-color="#ffdbaa"/></linearGradient><pattern id="stars" width="79" height="57" patternUnits="userSpaceOnUse"><path stroke="white" stroke-linecap="round" d="M8 9h.4M52 38h1M70 19h.3M29 49h.2"/></pattern></defs>
+<path fill="url(#sky)" d="M0 0h240v240H0z"/><path fill="url(#stars)" d="M0 0h240v128H0z"/>
+<circle cx="158" cy="127" r="44" fill="#ffebbc"/><path fill="#fff" d="M70 37q1 14 12 15-11 1-12 15-1-14-12-15 11-1 12-15"/>
+<path fill="#ac5992" d="M0 166l66-42 38 29 28-14 40 17 68-43v127H0"/>
+<path fill="#583477" d="M0 132l57 19 51 30 55-17 26 8 51-25v93H0"/>
+<path fill="#221944" d="M0 164q86 53 131 30t109-23v69H0"/>
+<path fill="#ffbaa0" d="M132 190q-80 17-11 26t-28 24h44q56-20-4-27t-1-23"/>
+</svg></div>
+      <div class="meta"><strong>Небо в алмазах</strong><span>Starlight Sessions</span></div>
+      <div class="bar"><i></i></div>
+      <div class="times"><span>1:24</span><span>3:42</span></div>
+      <div class="controls"><span class="control">♡</span><span class="control">⏮</span><span class="control play">Ⅱ</span><span class="control">⏭</span><span class="control">↻</span></div>
+      <div class="wave"><i style="height:8px"></i><i style="height:16px;animation-delay:.15s"></i><i style="height:11px;animation-delay:.3s"></i><i style="height:19px;animation-delay:.1s"></i><i style="height:7px;animation-delay:.25s"></i><i style="height:13px;animation-delay:.05s"></i><i style="height:17px;animation-delay:.35s"></i><i style="height:9px;animation-delay:.2s"></i></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2 class="sectiontitle">Сделано для твоей музыки</h2>
+  <p class="sectionsub">Знакомый характер Starlight Player теперь в кармане — с адаптацией под компактные экраны, раскладушки и большие складные экраны.</p>
+  <div class="grid">
+    <article class="card"><div class="icon">◐</div><h3>Цвет из обложки</h3><p>Палитра каждого трека перестраивает градиентный фон, кнопки и стеклянные панели. Цвета меняются плавно, без рывков.</p></article>
+    <article class="card"><div class="icon">♪</div><h3>Синхронизированный текст</h3><p>Строки подсвечиваются вместе с музыкой и плавно следуют за ней. При ручной прокрутке автопрокрутка ставится на паузу. Текст подтягивается из LRCLIB.</p></article>
+    <article class="card"><div class="icon">▣</div><h3>Формы экрана</h3><p>Телефон, флип в сложенном и развёрнутом виде, фолд с шарниром, планшет и широкая двухоконная раскладка используют сильные стороны каждого размера.</p></article>
+    <article class="card"><div class="icon">☁</div><h3>Starlight Cloud и SoundCloud</h3><p>Поиск треков в YouTube и SoundCloud, профили артистов с альбомами в ряд, перезаливами и плейлистами открываются внутри плеера. Аудио и обложки кэширует твой сервер.</p></article>
+    <article class="card"><div class="icon">♡</div><h3>Своя медиатека</h3><p>Любимые треки, плейлисты, очередь, история и статистика хранятся на устройстве и не пропадают между запусками.</p></article>
+    <article class="card"><div class="icon">◫</div><h3>Android и iOS</h3><p>Один Flutter-код для обеих платформ. Android-сборка готова; для iPhone уже работает веб-версия, а iOS-проект открывается в Xcode на macOS.</p></article>
+  </div>
+</section>
+
+<section class="download" id="server">
+  <div>
+    <h2>Starlight Cloud уже в сети</h2>
+    <p>Сервер в Германии отвечает за поиск, аудио, обложки и тексты. Приложение подключается к нему автоматически.</p>
+    <div class="statusline"><span class="dot" id="dot"></span><span id="statusText">Проверяем подключение к серверу…</span></div>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="/download/starlight.apk?v=1.2.0"><span aria-hidden="true">↓</span> Android APK</a>
+    <a class="btn ghost" href="/app/">Открыть веб-версию</a>
+    <a class="btn ghost" href="/api/health" target="_blank" rel="noopener">Проверить API</a>
+  </div>
+</section>
+
+<footer><span>© 2026 Starlight Player · Starlight Cloud v1.1</span><span>Сделано с любовью к музыке.</span></footer>
+</div>
+<script>
+fetch('/api/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.ok){document.getElementById('dot').classList.add('online');document.getElementById('statusText').textContent='Сервер онлайн · Starlight Cloud '+d.version;}}).catch(()=>{document.getElementById('statusText').textContent='Сервер временно недоступен';});
+</script>
+</body>
+</html>

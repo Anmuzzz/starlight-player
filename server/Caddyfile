@@ -1,0 +1,19 @@
+# Домен задаётся переменной окружения STARLIGHT_DOMAIN (например music.example.org).
+{$STARLIGHT_DOMAIN} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	handle {
+		root * /var/www/starlight
+		file_server
+	}
+
+	header {
+		-Server
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+	}
+}

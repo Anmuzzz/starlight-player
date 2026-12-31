@@ -1,0 +1,24 @@
+[Unit]
+Description=Starlight Telegram channel index
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=starlight
+Group=starlight
+WorkingDirectory=/opt/starlight
+EnvironmentFile=/etc/starlight-channel.env
+ExecStart=/opt/starlight/.venv/bin/python /opt/starlight/channel_bot.py
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/starlight
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+[Unit]
+Description=Starlight Cloud API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=starlight
+Group=starlight
+WorkingDirectory=/opt/starlight
+EnvironmentFile=/opt/starlight/.env
+ExecStart=/opt/starlight/.venv/bin/uvicorn app:app --host 127.0.0.1 --port 8787 --workers 1 --proxy-headers
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+Environment=HOME=/var/lib/starlight
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

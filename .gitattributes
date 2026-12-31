@@ -1,0 +1,23 @@
+# Нормализация переводов строк
+* text=auto
+
+# Скрипты и конфиги с Unix-переводами строк
+*.sh text eol=lf
+gradlew text eol=lf
+*.service text eol=lf
+Caddyfile text eol=lf
+*.py text eol=lf
+*.dart text eol=lf
+
+# Windows-скрипты
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Бинарные файлы
+*.png binary
+*.jpg binary
+*.ico binary
+*.ttf binary
+*.dll binary
+*.exe binary
+*.zip binary
