@@ -166,7 +166,7 @@
     .card p { margin: 0; color: var(--muted); font-size: .93rem; }
 
     /* ── галерея ───────────────────────────────────── */
-    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
     .gallery figure {
       margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--surface);
       border: 1px solid var(--border); transition: transform .25s ease, border-color .25s ease;
@@ -313,7 +313,7 @@
         </div>
         <div class="hero-art" aria-label="Превью Starlight Player">
           <div class="shot desktop">
-            <img src="img/windows-home.png" width="1180" height="800" alt="Starlight Player для Windows: главный экран с медиатекой">
+            <img src="img/windows-home.png" width="1306" height="853" alt="Starlight Player 2.0 для Windows: главный экран с медиатекой">
           </div>
           <div class="float-chip one"><span class="ico" aria-hidden="true">✦</span>Тема из обложки</div>
           <div class="float-chip two"><span class="ico" aria-hidden="true">♪</span>Текст в такт</div>
@@ -406,20 +406,16 @@
         <div class="subhead reveal"><h3>Windows</h3><span>WPF · Material Design 3 · .NET Framework 4.8</span></div>
         <div class="gallery">
           <figure class="reveal">
-            <div class="frame"><img src="img/windows-home.png" width="1180" height="800" loading="lazy" alt="Главный экран Windows-плеера: медиатека и чипы настроений"></div>
-            <figcaption><b>Главная.</b> Медиатека, избранное и настроения в одном окне.</figcaption>
+            <div class="frame"><img src="img/windows-home.png" width="1306" height="853" loading="lazy" alt="Главный экран Windows-плеера Starlight 2.0: медиатека и чипы настроений"></div>
+            <figcaption><b>Главная.</b> Медиатека, недавно прослушанное и настроения в одном окне.</figcaption>
           </figure>
           <figure class="reveal">
-            <div class="frame"><img src="img/windows-albums.png" width="1184" height="821" loading="lazy" alt="Поиск альбомов и EP по исполнителю"></div>
-            <figcaption><b>Альбомы и EP.</b> Карточки релизов, трек-лист и быстрый поиск трека в SoundCloud.</figcaption>
+            <div class="frame"><img src="img/windows-albums.png" width="1304" height="821" loading="lazy" alt="Поиск исполнителей и альбомов по запросу Daft Punk"></div>
+            <figcaption><b>Поиск.</b> Исполнители, их альбомы и EP из каталога Apple Music.</figcaption>
           </figure>
           <figure class="reveal">
-            <div class="frame"><img src="img/windows-playlists.png" width="1184" height="821" loading="lazy" alt="Плейлисты SoundCloud в результатах поиска"></div>
-            <figcaption><b>Плейлисты SoundCloud.</b> Чужие подборки можно сохранить себе в один клик.</figcaption>
-          </figure>
-          <figure class="reveal">
-            <div class="frame"><img src="img/windows-playlist.png" width="1184" height="821" loading="lazy" alt="Диалог создания нового плейлиста"></div>
-            <figcaption><b>Свои плейлисты.</b> Создание, добавление треков и синхронизация с медиатекой.</figcaption>
+            <div class="frame"><img src="img/windows-album.png" width="1304" height="821" loading="lazy" alt="Страница альбома Random Access Memories с трек-листом"></div>
+            <figcaption><b>Страница альбома.</b> Обложка, исполнитель, трек-лист и кнопка «Слушать альбом».</figcaption>
           </figure>
         </div>
 

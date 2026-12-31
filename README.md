@@ -40,8 +40,8 @@
 
 | Windows | Android |
 |---|---|
-| ![Альбомы и EP](docs/img/windows-albums.png) | ![Сейчас играет](docs/img/mobile-now-playing.png) |
-| ![Плейлисты SoundCloud](docs/img/windows-playlists.png) | ![Текст песни](docs/img/mobile-lyrics.png) |
+| ![Поиск: исполнители и альбомы](docs/img/windows-albums.png) | ![Сейчас играет](docs/img/mobile-now-playing.png) |
+| ![Страница альбома](docs/img/windows-album.png) | ![Текст песни](docs/img/mobile-lyrics.png) |
 
 Больше экранов — на [сайте проекта](https://anmuzzz.github.io/starlight-player/#screenshots).
 
