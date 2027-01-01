@@ -19,8 +19,9 @@ key.properties
 local.properties
 
 # ── Windows-плеер (Starlight-Windows) ────────────────────────────────────
-# Артефакты сборки
+# Артефакты сборки и готовые архивы/установщики
 /windows/bin/
+/dist/
 # Скачиваемые компилятор и внешние утилиты (см. scripts/fetch-tools.ps1)
 /windows/tools/
 /windows/lib/ffmpeg.exe

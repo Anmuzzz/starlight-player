@@ -16,6 +16,7 @@
 
 | Платформа | Файл | Версия | Примечание |
 |---|---|---|---|
+| Windows 10/11 (x64) | [Starlight-Player-2.0.0-Setup.exe](https://github.com/Anmuzzz/starlight-player/releases/download/v2.0.0/Starlight-Player-2.0.0-Setup.exe) | 2.0.0 | **Установщик** (52 МБ): ярлыки, деинсталлятор в «Программах и компонентах», без прав администратора |
 | Windows 10/11 (x64) | [Starlight-Player-2.0.0-win64.zip](https://github.com/Anmuzzz/starlight-player/releases/download/v2.0.0/Starlight-Player-2.0.0-win64.zip) | 2.0.0 | Портативная сборка, распакуй и запусти `Starlight Player.exe` |
 | Android 7+ | [Starlight-Player-1.2.0-android.apk](https://github.com/Anmuzzz/starlight-player/releases/download/v2.0.0/Starlight-Player-1.2.0-android.apk) | 1.2.0 | APK для установки вручную |
 | Android (Google Play) | [Starlight-Player-1.2.0-android.aab](https://github.com/Anmuzzz/starlight-player/releases/download/v2.0.0/Starlight-Player-1.2.0-android.aab) | 1.2.0 | Android App Bundle |
@@ -52,7 +53,8 @@ starlight-player/
 ├── windows/   # Starlight Player для Windows — C#, WPF, .NET Framework 4.8
 ├── mobile/    # Flutter-приложение для Android, iOS и Web/PWA
 ├── server/    # Starlight Cloud — API на FastAPI для мобильной версии
-├── scripts/   # fetch-tools.ps1 — скачивание отсутствующих в git бинарников
+├── scripts/   # fetch-tools.ps1 — скачивание бинарников; build-installer.ps1 — сборка установщика
+├── installer/ # StarlightPlayer.iss — скрипт установщика для Inno Setup
 ├── docs/      # сайт-лендинг для GitHub Pages
 ├── LICENSE    # MIT
 └── README.md
@@ -73,6 +75,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\fetch-tools.ps1
 ```
 
 Результат — `windows\bin\Starlight Player.exe` вместе с `bin\lib`, `bin\fonts` и `bin\ui.xaml`. Архив для распространения — всё содержимое `windows\bin`.
+
+### Установщик Windows
+
+Готовый установщик `Starlight-Player-2.0.0-Setup.exe` собирается [Inno Setup 6](https://jrsoftware.org/isdl.php) из уже собранного `windows\bin`:
+
+```powershell
+winget install JRSoftware.InnoSetup      # один раз
+.\scripts\build-installer.ps1            # результат: dist\Starlight-Player-2.0.0-Setup.exe
+```
+
+Установщик ставит плеер для текущего пользователя в `%LOCALAPPDATA%\Programs\Starlight Player` (права администратора не нужны), создаёт ярлыки в «Пуск» и на рабочем столе, добавляет программу в «Программы и компоненты» и кладёт рядом деинсталлятор. Пользовательские данные в `%LOCALAPPDATA%\StarlightNative` при удалении сохраняются. Скрипт установщика — [`installer/StarlightPlayer.iss`](installer/StarlightPlayer.iss).
 
 В папке `windows\` лежат исходники: `Starlight.cs` (точка входа), `MainViewModel*.cs` (логика), `Catalog.cs` (каталог альбомов), `LyricsService.cs`, `YtDlp.cs`, `SoundTools.cs`, `TelegramBotService.cs`, `ThemePalette.cs`, `AccountStore.cs`, XAML-разметка и скриншоты.
 
