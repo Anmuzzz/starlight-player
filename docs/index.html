@@ -9,8 +9,8 @@
   <meta property="og:title" content="Starlight Player — музыка в твоём стиле">
   <meta property="og:description" content="Нативный плеер для Windows и Android: адаптивная тема по обложке, синхронизированный текст, поиск по SoundCloud и YouTube. Открытый исходный код, MIT.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://anmuzzz.github.io/starlight-player/">
-  <meta property="og:image" content="https://anmuzzz.github.io/starlight-player/img/windows-home.png">
+  <meta property="og:url" content="https://player.project-starlight.xyz/">
+  <meta property="og:image" content="https://player.project-starlight.xyz/img/windows-home.png">
   <link rel="icon" href="img/favicon.ico">
   <style>
     :root {
@@ -318,6 +318,12 @@ nav.links a:hover,.foot-links a:hover{background:var(--secondary);color:var(--on
 .gallery .frame,.gallery.mobile .frame{background:var(--surface-2)}
 @media(max-width:800px){.nav{gap:12px}.theme-button{font-size:.82rem}.hero-grid{gap:24px}}
 @media(max-width:440px){.wrap{width:calc(100% - 28px)}.hero-grid{border-radius:26px}.nav{height:60px}.nav .header-cta{display:none}}
+</style>
+<style>
+:root{--bg:#17131f;--bg-2:#211b2c;--surface:#292232;--surface-2:#342b40;--border:#504359;--text:#f3eaf8;--muted:#cec0d8;--violet:#dfbaff;--pink:#efb5dc;--cyan:#a4edd5;--grad:linear-gradient(120deg,#dfbaff,#efb5dc 55%,#a4edd5);--radius:28px}
+header,header.scrolled{background:var(--bg);border-bottom-color:var(--border)}.btn-primary{background:var(--violet);color:#382050;box-shadow:none}.btn-ghost,.card,.stat{background:var(--surface);border-color:var(--border)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+html[data-theme=light]{--bg:#fff8ff;--bg-2:#f5edf9;--surface:#f0e5f4;--surface-2:#e8d9ee;--border:#d4c3dc;--text:#24192c;--muted:#574760;--violet:#684090;--pink:#8b4675;--cyan:#21634f;--grad:linear-gradient(120deg,#684090,#8b4675 55%,#21634f)}
+html[data-theme=light] header,html[data-theme=light] header.scrolled{background:var(--bg)}html[data-theme=light] .btn-primary{color:white;background:var(--violet)}
 </style>
 </head>
 <body>
